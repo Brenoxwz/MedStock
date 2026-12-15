@@ -1,0 +1,2110 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedStock UNIFAN — Controle de Estoque de Medicamentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #0f766e;
+  --primary-hover: #0d625b;
+  --primary-soft: #ccfbf1;
+  --blue: #2563eb;
+  --blue-soft: #dbeafe;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== LOGIN ===== */
+.login-wrapper {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background: linear-gradient(135deg, #0b3b3c 0%, #0f766e 48%, #0e7490 100%);
+}
+
+.login-hero {
+  padding: 4rem 4.5rem;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.75rem;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.25);
+}
+
+.hero-logo {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.logo-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.logo-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.logo-icon.small {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--primary);
+}
+
+.logo-icon.small svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hero-logo h1 {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero-logo h1 span {
+  color: #99f6e4;
+}
+
+.hero-subtitle {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+
+.hero-desc {
+  max-width: 560px;
+  color: #e2e8f0;
+  font-size: 1rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 600px;
+}
+
+.feature-item {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.feature-item strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 0.25rem;
+}
+
+.feature-item span {
+  font-size: 0.82rem;
+  color: #d1fae5;
+}
+
+.login-card-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  background: rgba(15, 23, 42, 0.15);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 2.25rem;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+}
+
+.login-card-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.login-card-header p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.4rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.divider span {
+  padding: 0 0.75rem;
+}
+
+.quick-profiles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.quick-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.quick-btn:hover {
+  border-color: var(--primary);
+  background: #f0fdfa;
+  transform: translateY(-1px);
+}
+
+.quick-btn strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.quick-btn small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* ===== APP SHELL ===== */
+.app-shell {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.5rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.5rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.sidebar-brand span {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.connection-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.connection-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.connection-pill.offline .dot {
+  background: #f59e0b;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem;
+}
+
+.user-meta strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #ffffff;
+}
+
+.user-meta small {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.avatar-teal { background: var(--primary-soft); color: var(--primary); }
+.avatar-blue { background: var(--blue-soft); color: var(--blue); }
+.avatar-amber { background: var(--amber-soft); color: var(--amber); }
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  padding: 1.75rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.topbar h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.clock-badge {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+/* ===== CARDS & KPIs ===== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 1rem;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.kpi-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+.kpi-foot {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.kpi-card.warn { border-left: 4px solid var(--danger); }
+.kpi-card.amber { border-left: 4px solid var(--amber); }
+.kpi-card.teal { border-left: 4px solid var(--primary); }
+.kpi-card.blue { border-left: 4px solid var(--blue); }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.card-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* ===== STOCK BARS & ALERTS ===== */
+.stock-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.stock-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stock-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.35s ease;
+}
+
+.progress-fill.low { background: var(--danger); }
+.progress-fill.warn { background: var(--amber); }
+
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.alert-card {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.alert-card.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.alert-card.warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+/* ===== TABLES & TOOLBAR ===== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 240px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th {
+  text-align: left;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 0.75rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 0.85rem 0.7rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+tr:hover td {
+  background: #f8fafc;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.badge-ok { background: var(--success-soft); color: #15803d; }
+.badge-danger { background: var(--danger-soft); color: #b91c1c; }
+.badge-warn { background: var(--amber-soft); color: #b45309; }
+.badge-blue { background: var(--blue-soft); color: #1d4ed8; }
+.badge-neutral { background: #e2e8f0; color: #334155; }
+
+/* ===== FORMS & BUTTONS ===== */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.form-row.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+select {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(15, 118, 110, 0.25);
+  border-color: var(--primary);
+}
+
+.checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.86rem;
+  cursor: pointer;
+  background: var(--surface);
+}
+
+.checkbox-field {
+  justify-content: flex-end;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.05rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-block { width: 100%; }
+.btn-sm { padding: 0.38rem 0.7rem; font-size: 0.78rem; border-radius: 8px; }
+.btn-primary { background: var(--primary); color: #ffffff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-outline { background: #ffffff; border-color: var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-danger-outline { background: #ffffff; border-color: #fecaca; color: var(--danger); }
+.btn-danger-outline:hover { background: #fef2f2; }
+.btn-ghost { background: rgba(148, 163, 184, 0.14); color: inherit; }
+.btn-ghost:hover { background: rgba(148, 163, 184, 0.24); }
+
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.alert-error {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ===== RECEITAS & ALARMES CARDS ===== */
+.cards-stack,
+.alarmes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.receita-card,
+.alarme-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  background: var(--surface-alt);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.alarme-card.taken {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.alarme-time {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 78px;
+}
+
+/* ===== MODAL & TOAST ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  z-index: 50;
+}
+
+.modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 1.6rem;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.15rem;
+}
+
+.icon-close {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.toast-container {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 80;
+}
+
+.toast {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.8rem 1.1rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  font-size: 0.88rem;
+  font-weight: 500;
+  border-left: 4px solid #2dd4bf;
+}
+
+.toast.error {
+  border-left-color: #f87171;
+}
+
+@media (max-width: 980px) {
+  .login-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .login-hero {
+    padding: 2.5rem 2rem 1.5rem;
+  }
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row,
+  .form-row.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- TELA DE LOGIN -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-hero">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        Engenharia de Software II • UNIFAN • ESN3/2026-2
+      </div>
+      <div class="hero-logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z" />
+            <path d="m8.5 8.5 7 7" />
+          </svg>
+        </div>
+        <div>
+          <h1>MedStock <span>UNIFAN</span></h1>
+          <p class="hero-subtitle">Gestão Inteligente de Farmácia, Receitas &amp; Doses</p>
+        </div>
+      </div>
+
+      <p class="hero-desc">
+        Sistema acadêmico completo desenvolvido em <strong>Java 17</strong> com arquitetura em camadas,
+        rastreabilidade de lotes, controle de estoque mínimo, dispensação integrada de receitas e
+        alarmes de medicação para pacientes.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>Controle de Lotes &amp; Validade</strong>
+          <span>Alertas automáticos de estoque crítico e vencimento próximo.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Baixa por Receita Médica</strong>
+          <span>Dispensação farmacêutica integrada diretamente ao saldo.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Alarmes de Doses</strong>
+          <span>Painel dedicado para acompanhamento de horários do paciente.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Auditoria Completa</strong>
+          <span>Histórico imutável de entradas, saídas e ajustes por operador.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-card-container">
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2>Acessar Sistema</h2>
+          <p>Entre com suas credenciais ou escolha um perfil de demonstração</p>
+        </div>
+
+        <form id="login-form" class="form-stack">
+          <div class="field">
+            <label for="login-email">E-mail institucional</label>
+            <input id="login-email" type="email" placeholder="ex: farmacia@unifan.edu.br" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Senha</label>
+            <input id="login-password" type="password" placeholder="••••••" value="123456" required />
+          </div>
+          <div id="login-error" class="alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Entrar no MedStock</button>
+        </form>
+
+        <div class="divider"><span>Acesso Rápido por Perfil (Demo)</span></div>
+
+        <div class="quick-profiles">
+          <button type="button" class="quick-btn" data-email="farmacia@unifan.edu.br">
+            <span class="avatar avatar-teal">F</span>
+            <div>
+              <strong>Farmacêutico / Estoque</strong>
+              <small>Ana Paula Souza • CRF-GO 8412</small>
+            </div>
+          </button>
+          <button type="button" class="quick-btn" data-email="medico@unifan.edu.br">
+            <span class="avatar avatar-blue">M</span>
+            <div>
+              <strong>Médico Prescritor</strong>
+              <small>Dr. Carlos Eduardo • CRM-GO 19450</small>
+            </div>
+          </button>
+          <button type="button" class="quick-btn" data-email="paciente@unifan.edu.br">
+            <span class="avatar avatar-amber">P</span>
+            <div>
+              <strong>Paciente</strong>
+              <small>Lucas Ferreira • Alarmes &amp; Receitas</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon small">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z" />
+            <path d="m8.5 8.5 7 7" />
+          </svg>
+        </div>
+        <div>
+          <strong>MedStock</strong>
+          <span>UNIFAN ESN3</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Menu principal">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Painel Geral
+        </button>
+        <button class="nav-item" data-tab="medicamentos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          Medicamentos &amp; Estoque
+        </button>
+        <button class="nav-item" data-tab="movimentacoes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+          Movimentações
+        </button>
+        <button class="nav-item" data-tab="receitas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Receitas Médicas
+        </button>
+        <button class="nav-item" data-tab="alarmes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+          Alarmes de Doses
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="connection-pill" id="connection-mode-pill">
+          <span class="dot"></span>
+          <span id="connection-mode-text">Verificando API...</span>
+        </div>
+        <div class="user-chip">
+          <div class="avatar avatar-teal" id="sidebar-avatar">U</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Usuário</strong>
+            <small id="sidebar-user-role">Perfil</small>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-block">Trocar Perfil / Sair</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Painel Geral</h2>
+          <p id="page-subtitle" class="muted">Visão consolidada do estoque hospitalar e alertas ativos</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="clock-badge" id="live-clock">--:--:--</span>
+          <button class="btn btn-primary" id="btn-open-new-med">+ Novo Medicamento</button>
+        </div>
+      </header>
+
+      <!-- TAB: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Nível de Estoque por Medicamento</h3>
+                <p class="muted">Comparativo entre saldo atual e estoque mínimo de segurança</p>
+              </div>
+              <button class="btn btn-sm btn-outline" data-goto="medicamentos">Ver Catálogo</button>
+            </div>
+            <div id="stock-bars-container" class="stock-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Alertas Prioritários</h3>
+                <p class="muted">Itens críticos para reposição ou atenção de validade</p>
+              </div>
+            </div>
+            <div id="alerts-list" class="alerts-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Últimas Movimentações</h3>
+              <p class="muted">Auditoria recente de entradas e saídas</p>
+            </div>
+            <button class="btn btn-sm btn-outline" data-goto="movimentacoes">Histórico Completo</button>
+          </div>
+          <div id="recent-movements" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: MEDICAMENTOS -->
+      <section id="tab-medicamentos" class="tab-panel">
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <input id="med-search" type="search" placeholder="Buscar por nome, princípio ativo, código de barras ou lote..." />
+            </div>
+            <select id="med-category-filter">
+              <option value="">Todas as categorias</option>
+            </select>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="med-alerts-only" />
+              <span>Somente Alertas</span>
+            </label>
+          </div>
+          <div id="medications-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: MOVIMENTAÇÕES -->
+      <section id="tab-movimentacoes" class="tab-panel">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Registrar Movimentação</h3>
+                <p class="muted">Atualize o saldo com rastreabilidade automática</p>
+              </div>
+            </div>
+            <form id="movement-form" class="form-stack">
+              <div class="field">
+                <label for="mov-med-id">Medicamento</label>
+                <select id="mov-med-id" required></select>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="mov-type">Tipo</label>
+                  <select id="mov-type" required>
+                    <option value="ENTRADA">ENTRADA (Compra / Reposição)</option>
+                    <option value="SAIDA">SAÍDA (Dispensação / Uso)</option>
+                    <option value="AJUSTE">AJUSTE (Inventário)</option>
+                    <option value="DESCARTE_VENCIDO">DESCARTE VENCIDO</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mov-qty">Quantidade</label>
+                  <input id="mov-qty" type="number" min="1" value="10" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="mov-obs">Observação / Nota Fiscal</label>
+                <input id="mov-obs" type="text" placeholder="Ex: NF #5520 ou retirada ala clínica" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Confirmar Movimentação</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Histórico de Auditoria</h3>
+                <p class="muted">Registro completo de saldos anteriores e posteriores</p>
+              </div>
+            </div>
+            <div id="movements-table-wrap" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: RECEITAS -->
+      <section id="tab-receitas" class="tab-panel">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Emitir Receita Médica</h3>
+                <p class="muted">Vincule paciente, medicamento e posologia para dispensação</p>
+              </div>
+            </div>
+            <form id="receita-form" class="form-stack">
+              <div class="field">
+                <label for="rec-paciente">Paciente</label>
+                <select id="rec-paciente" required></select>
+              </div>
+              <div class="field">
+                <label for="rec-med">Medicamento</label>
+                <select id="rec-med" required></select>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="rec-qty">Quantidade Prescrita</label>
+                  <input id="rec-qty" type="number" min="1" value="14" required />
+                </div>
+                <div class="field">
+                  <label for="rec-validade">Validade (dias)</label>
+                  <input id="rec-validade" type="number" min="1" value="10" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="rec-posologia">Posologia / Instruções</label>
+                <input id="rec-posologia" type="text" placeholder="Ex: 1 comprimido a cada 12 horas por 7 dias" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Emitir Receita</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Receitas Cadastradas</h3>
+                <p class="muted">Ao dispensar, o sistema dá baixa automática no estoque</p>
+              </div>
+            </div>
+            <div id="receitas-list" class="cards-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ALARMES -->
+      <section id="tab-alarmes" class="tab-panel">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Novo Alarme de Dose</h3>
+                <p class="muted">Configure lembretes de horários para o paciente</p>
+              </div>
+            </div>
+            <form id="alarme-form" class="form-stack">
+              <div class="field">
+                <label for="alm-med">Medicamento</label>
+                <select id="alm-med" required></select>
+              </div>
+              <div class="field">
+                <label for="alm-horario">Horário da Dose</label>
+                <input id="alm-horario" type="time" value="08:00" required />
+              </div>
+              <div class="field">
+                <label for="alm-instrucao">Instrução de Uso</label>
+                <input id="alm-instrucao" type="text" placeholder="Ex: 1 cápsula após o café da manhã" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Adicionar Alarme</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Cronograma Diário do Paciente</h3>
+                <p class="muted">Marque as doses confirmadas no dia de hoje</p>
+              </div>
+            </div>
+            <div id="alarmes-list" class="alarmes-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL NOVO MEDICAMENTO -->
+  <div id="modal-new-med" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-med-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-med-title">Cadastrar Novo Medicamento</h3>
+        <button type="button" class="icon-close" id="btn-close-med-modal" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="new-med-form" class="form-stack">
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-nome">Nome Comercial</label>
+            <input id="nm-nome" type="text" placeholder="Ex: Ibuprofeno 600mg" required />
+          </div>
+          <div class="field">
+            <label for="nm-principio">Princípio Ativo</label>
+            <input id="nm-principio" type="text" placeholder="Ex: Ibuprofeno" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-codigo">Código de Barras (EAN)</label>
+            <input id="nm-codigo" type="text" placeholder="7891000100099" required />
+          </div>
+          <div class="field">
+            <label for="nm-categoria">Categoria</label>
+            <input id="nm-categoria" type="text" placeholder="Anti-inflamatório" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-dosagem">Dosagem</label>
+            <input id="nm-dosagem" type="text" placeholder="600 mg" required />
+          </div>
+          <div class="field">
+            <label for="nm-fabricante">Fabricante</label>
+            <input id="nm-fabricante" type="text" placeholder="Prati-Donaduzzi" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-lote">Lote</label>
+            <input id="nm-lote" type="text" placeholder="LOT-2026-X1" required />
+          </div>
+          <div class="field">
+            <label for="nm-validade">Data de Validade</label>
+            <input id="nm-validade" type="date" value="2028-06-30" required />
+          </div>
+        </div>
+        <div class="form-row three">
+          <div class="field">
+            <label for="nm-qtd">Estoque Inicial</label>
+            <input id="nm-qtd" type="number" min="0" value="80" required />
+          </div>
+          <div class="field">
+            <label for="nm-min">Estoque Mínimo</label>
+            <input id="nm-min" type="number" min="0" value="20" required />
+          </div>
+          <div class="field">
+            <label for="nm-unidade">Unidade</label>
+            <input id="nm-unidade" type="text" value="Comprimidos" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-local">Localização Física</label>
+            <input id="nm-local" type="text" placeholder="Prateleira D-02" required />
+          </div>
+          <div class="field checkbox-field">
+            <label class="checkbox-pill">
+              <input id="nm-controlado" type="checkbox" />
+              <span>Medicamento Controlado (Tarja Preta/Retenção)</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-med-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Medicamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+/**
+ * MedStock UNIFAN - Front-end Application Controller
+ * Conecta automaticamente na API REST (Java/Node) ou entra em Modo Demo Offline (localStorage)
+ * caso o arquivo index.html seja aberto diretamente sem servidor.
+ */
+
+const DEMO_SEED = {
+  usuarios: [
+    { id: 'usr-1', nome: 'Ana Paula Souza', email: 'farmacia@unifan.edu.br', senha: '123456', perfil: 'ADMIN_FARMACIA', perfilDescricao: 'Farmacêutico / Estoque', registro: 'CRF-GO 8412' },
+    { id: 'usr-2', nome: 'Dr. Carlos Eduardo Mendes', email: 'medico@unifan.edu.br', senha: '123456', perfil: 'MEDICO', perfilDescricao: 'Médico', registro: 'CRM-GO 19450' },
+    { id: 'usr-3', nome: 'Lucas Ferreira Lima', email: 'paciente@unifan.edu.br', senha: '123456', perfil: 'PACIENTE', perfilDescricao: 'Paciente', registro: 'Prontuário #2026-089' }
+  ],
+  medicamentos: [
+    { id: 'med-1', codigoBarras: '7891000100011', nome: 'Amoxicilina 500mg', principioAtivo: 'Amoxicilina Tri-hidratada', categoria: 'Antibiótico', dosagem: '500 mg', fabricante: 'Medley', lote: 'LOT-2026-A1', dataValidade: '2027-06-15', quantidadeAtual: 140, estoqueMinimo: 40, unidadeMedida: 'Cápsulas', localizacao: 'Prateleira A-01', controlado: true },
+    { id: 'med-2', codigoBarras: '7891000100028', nome: 'Dipirona Sódica 500mg', principioAtivo: 'Dipirona Monoidratada', categoria: 'Analgésico', dosagem: '500 mg', fabricante: 'EMS', lote: 'LOT-2026-B4', dataValidade: '2027-11-30', quantidadeAtual: 280, estoqueMinimo: 60, unidadeMedida: 'Comprimidos', localizacao: 'Prateleira B-02', controlado: false },
+    { id: 'med-3', codigoBarras: '7891000100035', nome: 'Losartana Potássica 50mg', principioAtivo: 'Losartana Potássica', categoria: 'Anti-hipertensivo', dosagem: '50 mg', fabricante: 'Neo Química', lote: 'LOT-2026-C9', dataValidade: '2027-02-20', quantidadeAtual: 24, estoqueMinimo: 50, unidadeMedida: 'Comprimidos', localizacao: 'Prateleira C-04', controlado: false },
+    { id: 'med-4', codigoBarras: '7891000100042', nome: 'Insulina NPH 100UI/mL', principioAtivo: 'Insulina Humana NPH', categoria: 'Endócrino', dosagem: '100 UI/mL', fabricante: 'Novo Nordisk', lote: 'LOT-2026-R2', dataValidade: '2026-12-28', quantidadeAtual: 12, estoqueMinimo: 20, unidadeMedida: 'Frascos', localizacao: 'Geladeira G-01', controlado: false },
+    { id: 'med-5', codigoBarras: '7891000100059', nome: 'Omeprazol 20mg', principioAtivo: 'Omeprazol', categoria: 'Gástrico', dosagem: '20 mg', fabricante: 'Eurofarma', lote: 'LOT-2026-D7', dataValidade: '2028-03-18', quantidadeAtual: 195, estoqueMinimo: 45, unidadeMedida: 'Cápsulas', localizacao: 'Prateleira B-05', controlado: false },
+    { id: 'med-6', codigoBarras: '7891000100066', nome: 'Clonazepam 2mg', principioAtivo: 'Clonazepam', categoria: 'Psicotrópico', dosagem: '2 mg', fabricante: 'Roche', lote: 'LOT-2026-P3', dataValidade: '2027-08-10', quantidadeAtual: 18, estoqueMinimo: 25, unidadeMedida: 'Comprimidos', localizacao: 'Cofre Controlados', controlado: true }
+  ],
+  movimentacoes: [
+    { id: 'mov-1', medicamentoId: 'med-1', medicamentoNome: 'Amoxicilina 500mg', usuarioId: 'usr-1', usuarioNome: 'Ana Paula Souza', tipo: 'ENTRADA', quantidade: 150, saldoAnterior: 0, saldoPosterior: 150, observacao: 'Recebimento Nota Fiscal #4419 - Distribuidora Goiás', dataMovimentacao: '2026-11-28T09:15:00' },
+    { id: 'mov-2', medicamentoId: 'med-1', medicamentoNome: 'Amoxicilina 500mg', usuarioId: 'usr-1', usuarioNome: 'Ana Paula Souza', tipo: 'SAIDA', quantidade: 10, saldoAnterior: 150, saldoPosterior: 140, observacao: 'Dispensação ambulatorial - Receita REC-2026-001', dataMovimentacao: '2026-11-30T14:30:00' },
+    { id: 'mov-3', medicamentoId: 'med-3', medicamentoNome: 'Losartana Potássica 50mg', usuarioId: 'usr-1', usuarioNome: 'Ana Paula Souza', tipo: 'SAIDA', quantidade: 36, saldoAnterior: 60, saldoPosterior: 24, observacao: 'Saída para ala de cardiologia (estoque abaixo do mínimo)', dataMovimentacao: '2026-12-01T11:20:00' }
+  ],
+  receitas: [
+    { id: 'rec-1', codigoReceita: 'REC-2026-001', medicoId: 'usr-2', medicoNome: 'Dr. Carlos Eduardo Mendes', pacienteId: 'usr-3', pacienteNome: 'Lucas Ferreira Lima', medicamentoId: 'med-1', medicamentoNome: 'Amoxicilina 500mg', quantidadePrescrita: 21, posologia: '1 cápsula de 8 em 8 horas por 7 dias', dataEmissao: '2026-12-01', dataValidade: '2026-12-11', status: 'PENDENTE' },
+    { id: 'rec-2', codigoReceita: 'REC-2026-002', medicoId: 'usr-2', medicoNome: 'Dr. Carlos Eduardo Mendes', pacienteId: 'usr-3', pacienteNome: 'Lucas Ferreira Lima', medicamentoId: 'med-5', medicamentoNome: 'Omeprazol 20mg', quantidadePrescrita: 30, posologia: '1 cápsula em jejum pela manhã por 30 dias', dataEmissao: '2026-11-29', dataValidade: '2026-12-29', status: 'DISPENSADA' }
+  ],
+  alarmes: [
+    { id: 'alm-1', pacienteId: 'usr-3', medicamentoId: 'med-5', medicamentoNome: 'Omeprazol 20mg', horario: '07:00', dosagemInstrucao: '1 cápsula em jejum (antes do café)', ativo: true, tomadoHoje: true, ultimaConfirmacao: '2026-12-02 07:04' },
+    { id: 'alm-2', pacienteId: 'usr-3', medicamentoId: 'med-1', medicamentoNome: 'Amoxicilina 500mg', horario: '14:00', dosagemInstrucao: '1 cápsula com água (ciclo 8/8h)', ativo: true, tomadoHoje: false, ultimaConfirmacao: '' },
+    { id: 'alm-3', pacienteId: 'usr-3', medicamentoId: 'med-3', medicamentoNome: 'Losartana Potássica 50mg', horario: '20:00', dosagemInstrucao: '1 comprimido após o jantar', ativo: true, tomadoHoje: false, ultimaConfirmacao: '' }
+  ]
+};
+
+const state = {
+  user: null,
+  offlineMode: false,
+  usuarios: [],
+  medicamentos: [],
+  movimentacoes: [],
+  receitas: [],
+  alarmes: []
+};
+
+const TAB_TITLES = {
+  dashboard: ['Painel Geral', 'Visão consolidada do estoque hospitalar e alertas ativos'],
+  medicamentos: ['Medicamentos & Estoque', 'Cadastro, busca por lote/EAN e entradas ou saídas rápidas'],
+  movimentacoes: ['Movimentações & Auditoria', 'Histórico rastreável de saldos e operações por usuário'],
+  receitas: ['Receitas Médicas', 'Prescrição clínica e dispensação com baixa automática no estoque'],
+  alarmes: ['Alarmes de Doses', 'Cronograma diário e confirmação de horários pelo paciente']
+};
+
+function getLocalDb() {
+  const key = 'medstock_unifan_db_v1';
+  const raw = localStorage.getItem(key);
+  if (!raw) {
+    localStorage.setItem(key, JSON.stringify(DEMO_SEED));
+    return structuredClone(DEMO_SEED);
+  }
+  return JSON.parse(raw);
+}
+
+function saveLocalDb(db) {
+  localStorage.setItem('medstock_unifan_db_v1', JSON.stringify(db));
+}
+
+function enrichMed(m) {
+  const today = new Date();
+  const exp = new Date(m.dataValidade + 'T00:00:00');
+  const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+  return {
+    ...m,
+    estoqueBaixo: m.quantidadeAtual <= m.estoqueMinimo,
+    proximoVencimento: diffDays <= 60,
+    vencido: diffDays < 0
+  };
+}
+
+async function apiRequest(path, method = 'GET', body = null) {
+  if (window.location.protocol === 'file:' || state.offlineMode) {
+    return offlineRouter(path, method, body);
+  }
+
+  try {
+    const res = await fetch(path, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.erro || 'Erro ao processar solicitação.');
+    }
+    state.offlineMode = false;
+    return data;
+  } catch (err) {
+    if (err.name === 'TypeError') {
+      state.offlineMode = true;
+      updateConnectionPill();
+      return offlineRouter(path, method, body);
+    }
+    throw err;
+  }
+}
+
+function offlineRouter(path, method, body) {
+  state.offlineMode = true;
+  const db = getLocalDb();
+
+  if (method === 'POST' && path === '/api/auth/login') {
+    const found = db.usuarios.find(
+      u => u.email.toLowerCase() === String(body.email || '').trim().toLowerCase() && u.senha === body.senha
+    );
+    if (!found) throw new Error('E-mail ou senha inválidos.');
+    return { usuario: found };
+  }
+  if (method === 'GET' && path === '/api/usuarios') return { usuarios: db.usuarios };
+  if (method === 'GET' && path === '/api/medicamentos') return { medicamentos: db.medicamentos.map(enrichMed) };
+  if (method === 'GET' && path === '/api/movimentacoes') return { movimentacoes: db.movimentacoes };
+  if (method === 'GET' && path === '/api/receitas') return { receitas: db.receitas };
+  if (method === 'GET' && path === '/api/alarmes') return { alarmes: db.alarmes };
+
+  if (method === 'POST' && path === '/api/medicamentos') {
+    const novo = {
+      ...body,
+      id: 'med-' + Math.random().toString(36).slice(2, 8),
+      quantidadeAtual: Number(body.quantidadeAtual),
+      estoqueMinimo: Number(body.estoqueMinimo)
+    };
+    db.medicamentos.push(novo);
+    if (novo.quantidadeAtual > 0) {
+      db.movimentacoes.unshift({
+        id: 'mov-' + Math.random().toString(36).slice(2, 8),
+        medicamentoId: novo.id,
+        medicamentoNome: novo.nome,
+        usuarioId: state.user?.id || 'usr-1',
+        usuarioNome: state.user?.nome || 'Sistema',
+        tipo: 'ENTRADA',
+        quantidade: novo.quantidadeAtual,
+        saldoAnterior: 0,
+        saldoPosterior: novo.quantidadeAtual,
+        observacao: 'Saldo inicial no cadastro do medicamento',
+        dataMovimentacao: new Date().toISOString().slice(0, 19)
+      });
+    }
+    saveLocalDb(db);
+    return { medicamento: enrichMed(novo) };
+  }
+
+  if (method === 'DELETE' && path.startsWith('/api/medicamentos/')) {
+    const id = path.split('/').pop();
+    db.medicamentos = db.medicamentos.filter(m => m.id !== id);
+    saveLocalDb(db);
+    return { removido: true };
+  }
+
+  if (method === 'POST' && path === '/api/movimentacoes') {
+    const med = db.medicamentos.find(m => m.id === body.medicamentoId);
+    if (!med) throw new Error('Medicamento não encontrado.');
+    const qtd = Number(body.quantidade);
+    if (qtd <= 0) throw new Error('Quantidade deve ser maior que zero.');
+    const prev = med.quantidadeAtual;
+    let next = prev;
+    if (body.tipo === 'ENTRADA') next = prev + qtd;
+    else if (body.tipo === 'SAIDA' || body.tipo === 'DESCARTE_VENCIDO') {
+      if (prev < qtd) throw new Error(`Estoque insuficiente para ${med.nome}. Disponível: ${prev}`);
+      next = prev - qtd;
+    } else if (body.tipo === 'AJUSTE') next = qtd;
+    med.quantidadeAtual = next;
+    const mov = {
+      id: 'mov-' + Math.random().toString(36).slice(2, 8),
+      medicamentoId: med.id,
+      medicamentoNome: med.nome,
+      usuarioId: state.user?.id || 'usr-1',
+      usuarioNome: state.user?.nome || 'Sistema',
+      tipo: body.tipo,
+      quantidade: qtd,
+      saldoAnterior: prev,
+      saldoPosterior: next,
+      observacao: body.observacao || '',
+      dataMovimentacao: new Date().toISOString().slice(0, 19)
+    };
+    db.movimentacoes.unshift(mov);
+    saveLocalDb(db);
+    return { movimentacao: mov };
+  }
+
+  if (method === 'POST' && path === '/api/receitas') {
+    const pac = db.usuarios.find(u => u.id === body.pacienteId) || db.usuarios[2];
+    const med = db.medicamentos.find(m => m.id === body.medicamentoId);
+    const doc = db.usuarios.find(u => u.id === body.medicoId) || db.usuarios[1];
+    const rec = {
+      id: 'rec-' + Math.random().toString(36).slice(2, 8),
+      codigoReceita: 'REC-2026-' + String(db.receitas.length + 1).padStart(3, '0'),
+      medicoId: doc.id,
+      medicoNome: doc.nome,
+      pacienteId: pac.id,
+      pacienteNome: pac.nome,
+      medicamentoId: med.id,
+      medicamentoNome: med.nome,
+      quantidadePrescrita: Number(body.quantidadePrescrita),
+      posologia: body.posologia,
+      dataEmissao: new Date().toISOString().slice(0, 10),
+      dataValidade: new Date(Date.now() + Number(body.diasValidade || 10) * 86400000).toISOString().slice(0, 10),
+      status: 'PENDENTE'
+    };
+    db.receitas.unshift(rec);
+    saveLocalDb(db);
+    return { receita: rec };
+  }
+
+  if (method === 'POST' && path.endsWith('/dispensar')) {
+    const id = path.split('/')[3];
+    const rec = db.receitas.find(r => r.id === id);
+    if (!rec) throw new Error('Receita não encontrada.');
+    if (rec.status !== 'PENDENTE') throw new Error('Receita já foi processada.');
+    offlineRouter('/api/movimentacoes', 'POST', {
+      medicamentoId: rec.medicamentoId,
+      tipo: 'SAIDA',
+      quantidade: rec.quantidadePrescrita,
+      observacao: `Dispensação da receita ${rec.codigoReceita} (${rec.pacienteNome})`
+    });
+    const refreshed = getLocalDb();
+    const target = refreshed.receitas.find(r => r.id === id);
+    target.status = 'DISPENSADA';
+    saveLocalDb(refreshed);
+    return { receita: target };
+  }
+
+  if (method === 'POST' && path === '/api/alarmes') {
+    const med = db.medicamentos.find(m => m.id === body.medicamentoId);
+    const alm = {
+      id: 'alm-' + Math.random().toString(36).slice(2, 8),
+      pacienteId: body.pacienteId || 'usr-3',
+      medicamentoId: med.id,
+      medicamentoNome: med.nome,
+      horario: body.horario,
+      dosagemInstrucao: body.dosagemInstrucao,
+      ativo: true,
+      tomadoHoje: false,
+      ultimaConfirmacao: ''
+    };
+    db.alarmes.push(alm);
+    saveLocalDb(db);
+    return { alarme: alm };
+  }
+
+  if (method === 'POST' && path.endsWith('/toggle')) {
+    const id = path.split('/')[3];
+    const alm = db.alarmes.find(a => a.id === id);
+    alm.tomadoHoje = !alm.tomadoHoje;
+    alm.ultimaConfirmacao = alm.tomadoHoje ? new Date().toISOString().slice(0, 16).replace('T', ' ') : '';
+    saveLocalDb(db);
+    return { alarme: alm };
+  }
+
+  if (method === 'DELETE' && path.startsWith('/api/alarmes/')) {
+    const id = path.split('/').pop();
+    db.alarmes = db.alarmes.filter(a => a.id !== id);
+    saveLocalDb(db);
+    return { removido: true };
+  }
+
+  return {};
+}
+
+function showToast(msg, isError = false) {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast' + (isError ? ' error' : '');
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+function updateConnectionPill() {
+  const pill = document.getElementById('connection-mode-pill');
+  const text = document.getElementById('connection-mode-text');
+  if (state.offlineMode) {
+    pill.classList.add('offline');
+    text.textContent = 'Modo Demo Local';
+  } else {
+    pill.classList.remove('offline');
+    text.textContent = 'API Backend Ativa';
+  }
+}
+
+async function refreshAllData() {
+  const [usersRes, medsRes, movsRes, recsRes, alarmsRes] = await Promise.all([
+    apiRequest('/api/usuarios'),
+    apiRequest('/api/medicamentos'),
+    apiRequest('/api/movimentacoes'),
+    apiRequest('/api/receitas'),
+    apiRequest('/api/alarmes')
+  ]);
+  state.usuarios = usersRes.usuarios || [];
+  state.medicamentos = medsRes.medicamentos || [];
+  state.movimentacoes = movsRes.movimentacoes || [];
+  state.receitas = recsRes.receitas || [];
+  state.alarmes = alarmsRes.alarmes || [];
+  updateConnectionPill();
+  renderAll();
+}
+
+function renderAll() {
+  renderDashboard();
+  renderMedications();
+  renderMovements();
+  renderReceitas();
+  renderAlarmes();
+  populateSelects();
+}
+
+function renderDashboard() {
+  const totalMeds = state.medicamentos.length;
+  const totalUnits = state.medicamentos.reduce((acc, m) => acc + m.quantidadeAtual, 0);
+  const lowStock = state.medicamentos.filter(m => m.estoqueBaixo);
+  const nearExp = state.medicamentos.filter(m => m.proximoVencimento);
+  const pendingRecs = state.receitas.filter(r => r.status === 'PENDENTE').length;
+  const activeAlarms = state.alarmes.filter(a => a.ativo).length;
+
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi-card teal">
+      <div class="kpi-label">Itens Cadastrados</div>
+      <div class="kpi-value">${totalMeds}</div>
+      <div class="kpi-foot">${totalUnits} unidades totais</div>
+    </div>
+    <div class="kpi-card warn">
+      <div class="kpi-label">Alertas de Estoque Baixo</div>
+      <div class="kpi-value">${lowStock.length}</div>
+      <div class="kpi-foot">Abaixo ou igual ao mínimo</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Vencimento Próximo (60d)</div>
+      <div class="kpi-value">${nearExp.length}</div>
+      <div class="kpi-foot">Priorizar giro FEFO</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Receitas Pendentes</div>
+      <div class="kpi-value">${pendingRecs}</div>
+      <div class="kpi-foot">${activeAlarms} alarmes de dose ativos</div>
+    </div>
+  `;
+
+  document.getElementById('stock-bars-container').innerHTML = state.medicamentos.map(m => {
+    const refMax = Math.max(m.estoqueMinimo * 3, m.quantidadeAtual, 1);
+    const pct = Math.min(100, Math.round((m.quantidadeAtual / refMax) * 100));
+    const fillClass = m.estoqueBaixo ? 'low' : (m.quantidadeAtual < m.estoqueMinimo * 1.4 ? 'warn' : '');
+    return `
+      <div class="stock-bar-item">
+        <div class="stock-bar-head">
+          <span>${m.nome} <small class="muted">(${m.localizacao})</small></span>
+          <span>${m.quantidadeAtual} / mín. ${m.estoqueMinimo} ${m.unidadeMedida}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill ${fillClass}" style="width:${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const alertsHtml = [];
+  lowStock.forEach(m => {
+    alertsHtml.push(`
+      <div class="alert-card danger">
+        <div>
+          <strong>${m.nome}</strong>
+          <div class="muted">Saldo: ${m.quantidadeAtual} ${m.unidadeMedida} (Mínimo: ${m.estoqueMinimo})</div>
+        </div>
+        <button class="btn btn-sm btn-outline" onclick="quickMovement('${m.id}', 'ENTRADA', 30)">+ Repor 30</button>
+      </div>
+    `);
+  });
+  nearExp.forEach(m => {
+    alertsHtml.push(`
+      <div class="alert-card warning">
+        <div>
+          <strong>${m.nome} • Lote ${m.lote}</strong>
+          <div class="muted">Validade: ${m.dataValidade}</div>
+        </div>
+        <span class="badge badge-warn">Vence em breve</span>
+      </div>
+    `);
+  });
+  document.getElementById('alerts-list').innerHTML = alertsHtml.length
+    ? alertsHtml.join('')
+    : '<p class="muted">Nenhum alerta crítico no momento.</p>';
+
+  const recent = state.movimentacoes.slice(0, 5);
+  document.getElementById('recent-movements').innerHTML = buildMovementsTable(recent);
+}
+
+function renderMedications() {
+  const search = document.getElementById('med-search').value.trim().toLowerCase();
+  const cat = document.getElementById('med-category-filter').value;
+  const alertsOnly = document.getElementById('med-alerts-only').checked;
+
+  const categories = [...new Set(state.medicamentos.map(m => m.categoria))].sort();
+  const catSelect = document.getElementById('med-category-filter');
+  const currentCat = catSelect.value;
+  catSelect.innerHTML = '<option value="">Todas as categorias</option>' +
+    categories.map(c => `<option value="${c}">${c}</option>`).join('');
+  catSelect.value = currentCat;
+
+  const filtered = state.medicamentos.filter(m => {
+    const matchesText = !search ||
+      m.nome.toLowerCase().includes(search) ||
+      m.principioAtivo.toLowerCase().includes(search) ||
+      m.codigoBarras.toLowerCase().includes(search) ||
+      m.lote.toLowerCase().includes(search);
+    const matchesCat = !cat || m.categoria === cat;
+    const matchesAlert = !alertsOnly || m.estoqueBaixo || m.proximoVencimento;
+    return matchesText && matchesCat && matchesAlert;
+  });
+
+  document.getElementById('medications-table-wrap').innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Medicamento</th>
+          <th>Categoria / Local</th>
+          <th>Lote &amp; Validade</th>
+          <th>Saldo</th>
+          <th>Status</th>
+          <th>Ações Rápidas</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(m => `
+          <tr>
+            <td>
+              <strong>${m.nome}</strong>
+              <div class="muted">${m.principioAtivo} • EAN ${m.codigoBarras}</div>
+            </td>
+            <td>
+              <div>${m.categoria} ${m.controlado ? '<span class="badge badge-blue">Controlado</span>' : ''}</div>
+              <small class="muted">${m.localizacao} • ${m.fabricante}</small>
+            </td>
+            <td>
+              <div>${m.lote}</div>
+              <small class="muted">Val: ${m.dataValidade}</small>
+            </td>
+            <td>
+              <strong>${m.quantidadeAtual}</strong> <small class="muted">${m.unidadeMedida}</small>
+              <div class="muted">Mín: ${m.estoqueMinimo}</div>
+            </td>
+            <td>
+              ${m.estoqueBaixo ? '<span class="badge badge-danger">Estoque Baixo</span>' : '<span class="badge badge-ok">Normal</span>'}
+              ${m.proximoVencimento ? ' <span class="badge badge-warn">Validade</span>' : ''}
+            </td>
+            <td>
+              <div class="row-actions">
+                <button class="btn btn-sm btn-outline" onclick="quickMovement('${m.id}', 'ENTRADA', 10)">+10</button>
+                <button class="btn btn-sm btn-outline" onclick="quickMovement('${m.id}', 'SAIDA', 5)">-5</button>
+                <button class="btn btn-sm btn-danger-outline" onclick="deleteMed('${m.id}', '${m.nome}')">Excluir</button>
+              </div>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function buildMovementsTable(list) {
+  if (!list.length) return '<p class="muted">Nenhuma movimentação registrada.</p>';
+  return `
+    <table>
+      <thead>
+        <tr>
+          <th>Data/Hora</th>
+          <th>Medicamento</th>
+          <th>Tipo</th>
+          <th>Qtd</th>
+          <th>Saldo</th>
+          <th>Responsável &amp; Obs</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(mv => `
+          <tr>
+            <td><small>${mv.dataMovimentacao.replace('T', ' ')}</small></td>
+            <td><strong>${mv.medicamentoNome}</strong></td>
+            <td><span class="badge ${mv.tipo === 'ENTRADA' ? 'badge-ok' : 'badge-warn'}">${mv.tipo}</span></td>
+            <td><strong>${mv.quantidade}</strong></td>
+            <td>${mv.saldoAnterior} → <strong>${mv.saldoPosterior}</strong></td>
+            <td>
+              <div>${mv.usuarioNome}</div>
+              <small class="muted">${mv.observacao}</small>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderMovements() {
+  document.getElementById('movements-table-wrap').innerHTML = buildMovementsTable(state.movimentacoes);
+}
+
+function renderReceitas() {
+  document.getElementById('receitas-list').innerHTML = state.receitas.map(r => `
+    <div class="receita-card">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem;">
+          <strong>${r.codigoReceita}</strong>
+          <span class="badge ${r.status === 'DISPENSADA' ? 'badge-ok' : 'badge-warn'}">${r.status}</span>
+        </div>
+        <div><strong>${r.medicamentoNome}</strong> — ${r.quantidadePrescrita} unid.</div>
+        <div class="muted">Paciente: ${r.pacienteNome} • Médico: ${r.medicoNome}</div>
+        <div class="muted">Posologia: ${r.posologia} (Validade: ${r.dataValidade})</div>
+      </div>
+      <div>
+        ${r.status === 'PENDENTE'
+          ? `<button class="btn btn-sm btn-primary" onclick="dispensarReceita('${r.id}')">Dispensar &amp; Baixar Estoque</button>`
+          : '<span class="muted">Baixa realizada</span>'}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAlarmes() {
+  const sorted = [...state.alarmes].sort((a, b) => a.horario.localeCompare(b.horario));
+  document.getElementById('alarmes-list').innerHTML = sorted.map(a => `
+    <div class="alarme-card ${a.tomadoHoje ? 'taken' : ''}">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="alarme-time">${a.horario}</div>
+        <div>
+          <strong>${a.medicamentoNome}</strong>
+          <div class="muted">${a.dosagemInstrucao}</div>
+          ${a.ultimaConfirmacao ? `<small class="muted">Confirmado em: ${a.ultimaConfirmacao}</small>` : ''}
+        </div>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-sm ${a.tomadoHoje ? 'btn-outline' : 'btn-primary'}" onclick="toggleAlarme('${a.id}')">
+          ${a.tomadoHoje ? '✓ Tomado Hoje' : 'Marcar Dose Tomada'}
+        </button>
+        <button class="btn btn-sm btn-danger-outline" onclick="deleteAlarme('${a.id}')">Remover</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function populateSelects() {
+  const medOptions = state.medicamentos
+    .map(m => `<option value="${m.id}">${m.nome} (Saldo: ${m.quantidadeAtual})</option>`)
+    .join('');
+  ['mov-med-id', 'rec-med', 'alm-med'].forEach(id => {
+    const el = document.getElementById(id);
+    const prev = el.value;
+    el.innerHTML = medOptions;
+    if (prev) el.value = prev;
+  });
+
+  const pacientes = state.usuarios.filter(u => u.perfil === 'PACIENTE');
+  document.getElementById('rec-paciente').innerHTML = (pacientes.length ? pacientes : state.usuarios)
+    .map(u => `<option value="${u.id}">${u.nome}</option>`).join('');
+}
+
+window.quickMovement = async (medicamentoId, tipo, quantidade) => {
+  try {
+    await apiRequest('/api/movimentacoes', 'POST', {
+      medicamentoId,
+      tipo,
+      quantidade,
+      observacao: tipo === 'ENTRADA' ? 'Reposição rápida via painel' : 'Saída rápida via catálogo',
+      usuarioId: state.user?.id
+    });
+    showToast(`Movimentação (${tipo} ${quantidade}) registrada com sucesso!`);
+    await refreshAllData();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+window.deleteMed = async (id, nome) => {
+  if (!confirm(`Deseja remover "${nome}" do catálogo?`)) return;
+  try {
+    await apiRequest(`/api/medicamentos/${id}`, 'DELETE');
+    showToast(`Medicamento "${nome}" removido.`);
+    await refreshAllData();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+window.dispensarReceita = async (id) => {
+  try {
+    await apiRequest(`/api/receitas/${id}/dispensar`, 'POST', { usuarioId: state.user?.id });
+    showToast('Receita dispensada e estoque atualizado!');
+    await refreshAllData();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+window.toggleAlarme = async (id) => {
+  try {
+    await apiRequest(`/api/alarmes/${id}/toggle`, 'POST', {});
+    showToast('Status da dose atualizado!');
+    await refreshAllData();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+window.deleteAlarme = async (id) => {
+  try {
+    await apiRequest(`/api/alarmes/${id}`, 'DELETE');
+    showToast('Alarme removido.');
+    await refreshAllData();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+function switchTab(tabId) {
+  document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+  const [title, sub] = TAB_TITLES[tabId] || ['MedStock', ''];
+  document.getElementById('page-title').textContent = title;
+  document.getElementById('page-subtitle').textContent = sub;
+}
+
+async function performLogin(email, senha) {
+  const errBox = document.getElementById('login-error');
+  errBox.classList.add('hidden');
+  try {
+    const res = await apiRequest('/api/auth/login', 'POST', { email, senha });
+    state.user = res.usuario;
+    document.getElementById('login-view').classList.add('hidden');
+    document.getElementById('app-shell').classList.remove('hidden');
+
+    document.getElementById('sidebar-user-name').textContent = state.user.nome;
+    document.getElementById('sidebar-user-role').textContent = state.user.perfilDescricao || state.user.perfil;
+    document.getElementById('sidebar-avatar').textContent = state.user.nome.charAt(0).toUpperCase();
+
+    await refreshAllData();
+    if (state.user.perfil === 'PACIENTE') switchTab('alarmes');
+    else if (state.user.perfil === 'MEDICO') switchTab('receitas');
+    else switchTab('dashboard');
+    showToast(`Bem-vindo(a), ${state.user.nome}!`);
+  } catch (err) {
+    errBox.textContent = err.message;
+    errBox.classList.remove('hidden');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setInterval(() => {
+    document.getElementById('live-clock').textContent = new Date().toLocaleTimeString('pt-BR');
+  }, 1000);
+
+  document.getElementById('login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    performLogin(
+      document.getElementById('login-email').value,
+      document.getElementById('login-password').value
+    );
+  });
+
+  document.querySelectorAll('.quick-btn').forEach(btn => {
+    btn.addEventListener('click', () => performLogin(btn.dataset.email, '123456'));
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    state.user = null;
+    document.getElementById('app-shell').classList.add('hidden');
+    document.getElementById('login-view').classList.remove('hidden');
+  });
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+  });
+
+  ['med-search', 'med-category-filter', 'med-alerts-only'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderMedications);
+    document.getElementById(id).addEventListener('change', renderMedications);
+  });
+
+  const modal = document.getElementById('modal-new-med');
+  const closeModal = () => modal.classList.add('hidden');
+  document.getElementById('btn-open-new-med').addEventListener('click', () => modal.classList.remove('hidden'));
+  document.getElementById('btn-close-med-modal').addEventListener('click', closeModal);
+  document.getElementById('btn-cancel-med-modal').addEventListener('click', closeModal);
+
+  document.getElementById('new-med-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      await apiRequest('/api/medicamentos', 'POST', {
+        nome: document.getElementById('nm-nome').value,
+        principioAtivo: document.getElementById('nm-principio').value,
+        codigoBarras: document.getElementById('nm-codigo').value,
+        categoria: document.getElementById('nm-categoria').value,
+        dosagem: document.getElementById('nm-dosagem').value,
+        fabricante: document.getElementById('nm-fabricante').value,
+        lote: document.getElementById('nm-lote').value,
+        dataValidade: document.getElementById('nm-validade').value,
+        quantidadeAtual: Number(document.getElementById('nm-qtd').value),
+        estoqueMinimo: Number(document.getElementById('nm-min').value),
+        unidadeMedida: document.getElementById('nm-unidade').value,
+        localizacao: document.getElementById('nm-local').value,
+        controlado: document.getElementById('nm-controlado').checked,
+        usuarioId: state.user?.id
+      });
+      e.target.reset();
+      closeModal();
+      showToast('Medicamento cadastrado no estoque!');
+      await refreshAllData();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  document.getElementById('movement-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      await apiRequest('/api/movimentacoes', 'POST', {
+        medicamentoId: document.getElementById('mov-med-id').value,
+        tipo: document.getElementById('mov-type').value,
+        quantidade: Number(document.getElementById('mov-qty').value),
+        observacao: document.getElementById('mov-obs').value,
+        usuarioId: state.user?.id
+      });
+      document.getElementById('mov-obs').value = '';
+      showToast('Movimentação registrada com sucesso!');
+      await refreshAllData();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  document.getElementById('receita-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const medico = state.usuarios.find(u => u.perfil === 'MEDICO') || state.user;
+      await apiRequest('/api/receitas', 'POST', {
+        medicoId: state.user?.perfil === 'MEDICO' ? state.user.id : medico?.id,
+        pacienteId: document.getElementById('rec-paciente').value,
+        medicamentoId: document.getElementById('rec-med').value,
+        quantidadePrescrita: Number(document.getElementById('rec-qty').value),
+        diasValidade: Number(document.getElementById('rec-validade').value),
+        posologia: document.getElementById('rec-posologia').value
+      });
+      document.getElementById('rec-posologia').value = '';
+      showToast('Receita emitida com sucesso!');
+      await refreshAllData();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  document.getElementById('alarme-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      await apiRequest('/api/alarmes', 'POST', {
+        pacienteId: state.user?.perfil === 'PACIENTE' ? state.user.id : 'usr-3',
+        medicamentoId: document.getElementById('alm-med').value,
+        horario: document.getElementById('alm-horario').value,
+        dosagemInstrucao: document.getElementById('alm-instrucao').value
+      });
+      document.getElementById('alm-instrucao').value = '';
+      showToast('Alarme de dose criado!');
+      await refreshAllData();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+});
+
+</script>
+</body>
+</html>

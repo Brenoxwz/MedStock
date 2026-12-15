@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedStock UNIFAN — Controle de Estoque de Medicamentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- TELA DE LOGIN -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-hero">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        Engenharia de Software II • UNIFAN • ESN3/2026-2
+      </div>
+      <div class="hero-logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z" />
+            <path d="m8.5 8.5 7 7" />
+          </svg>
+        </div>
+        <div>
+          <h1>MedStock <span>UNIFAN</span></h1>
+          <p class="hero-subtitle">Gestão Inteligente de Farmácia, Receitas &amp; Doses</p>
+        </div>
+      </div>
+
+      <p class="hero-desc">
+        Sistema acadêmico completo desenvolvido em <strong>Java 17</strong> com arquitetura em camadas,
+        rastreabilidade de lotes, controle de estoque mínimo, dispensação integrada de receitas e
+        alarmes de medicação para pacientes.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>Controle de Lotes &amp; Validade</strong>
+          <span>Alertas automáticos de estoque crítico e vencimento próximo.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Baixa por Receita Médica</strong>
+          <span>Dispensação farmacêutica integrada diretamente ao saldo.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Alarmes de Doses</strong>
+          <span>Painel dedicado para acompanhamento de horários do paciente.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Auditoria Completa</strong>
+          <span>Histórico imutável de entradas, saídas e ajustes por operador.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-card-container">
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2>Acessar Sistema</h2>
+          <p>Entre com suas credenciais ou escolha um perfil de demonstração</p>
+        </div>
+
+        <form id="login-form" class="form-stack">
+          <div class="field">
+            <label for="login-email">E-mail institucional</label>
+            <input id="login-email" type="email" placeholder="ex: farmacia@unifan.edu.br" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Senha</label>
+            <input id="login-password" type="password" placeholder="••••••" value="123456" required />
+          </div>
+          <div id="login-error" class="alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Entrar no MedStock</button>
+        </form>
+
+        <div class="divider"><span>Acesso Rápido por Perfil (Demo)</span></div>
+
+        <div class="quick-profiles">
+          <button type="button" class="quick-btn" data-email="farmacia@unifan.edu.br">
+            <span class="avatar avatar-teal">F</span>
+            <div>
+              <strong>Farmacêutico / Estoque</strong>
+              <small>Ana Paula Souza • CRF-GO 8412</small>
+            </div>
+          </button>
+          <button type="button" class="quick-btn" data-email="medico@unifan.edu.br">
+            <span class="avatar avatar-blue">M</span>
+            <div>
+              <strong>Médico Prescritor</strong>
+              <small>Dr. Carlos Eduardo • CRM-GO 19450</small>
+            </div>
+          </button>
+          <button type="button" class="quick-btn" data-email="paciente@unifan.edu.br">
+            <span class="avatar avatar-amber">P</span>
+            <div>
+              <strong>Paciente</strong>
+              <small>Lucas Ferreira • Alarmes &amp; Receitas</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon small">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z" />
+            <path d="m8.5 8.5 7 7" />
+          </svg>
+        </div>
+        <div>
+          <strong>MedStock</strong>
+          <span>UNIFAN ESN3</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Menu principal">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Painel Geral
+        </button>
+        <button class="nav-item" data-tab="medicamentos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          Medicamentos &amp; Estoque
+        </button>
+        <button class="nav-item" data-tab="movimentacoes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+          Movimentações
+        </button>
+        <button class="nav-item" data-tab="receitas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Receitas Médicas
+        </button>
+        <button class="nav-item" data-tab="alarmes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+          Alarmes de Doses
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="connection-pill" id="connection-mode-pill">
+          <span class="dot"></span>
+          <span id="connection-mode-text">Verificando API...</span>
+        </div>
+        <div class="user-chip">
+          <div class="avatar avatar-teal" id="sidebar-avatar">U</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Usuário</strong>
+            <small id="sidebar-user-role">Perfil</small>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-block">Trocar Perfil / Sair</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Painel Geral</h2>
+          <p id="page-subtitle" class="muted">Visão consolidada do estoque hospitalar e alertas ativos</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="clock-badge" id="live-clock">--:--:--</span>
+          <button class="btn btn-primary" id="btn-open-new-med">+ Novo Medicamento</button>
+        </div>
+      </header>
+
+      <!-- TAB: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Nível de Estoque por Medicamento</h3>
+                <p class="muted">Comparativo entre saldo atual e estoque mínimo de segurança</p>
+              </div>
+              <button class="btn btn-sm btn-outline" data-goto="medicamentos">Ver Catálogo</button>
+            </div>
+            <div id="stock-bars-container" class="stock-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Alertas Prioritários</h3>
+                <p class="muted">Itens críticos para reposição ou atenção de validade</p>
+              </div>
+            </div>
+            <div id="alerts-list" class="alerts-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Últimas Movimentações</h3>
+              <p class="muted">Auditoria recente de entradas e saídas</p>
+            </div>
+            <button class="btn btn-sm btn-outline" data-goto="movimentacoes">Histórico Completo</button>
+          </div>
+          <div id="recent-movements" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: MEDICAMENTOS -->
+      <section id="tab-medicamentos" class="tab-panel">
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <input id="med-search" type="search" placeholder="Buscar por nome, princípio ativo, código de barras ou lote..." />
+            </div>
+            <select id="med-category-filter">
+              <option value="">Todas as categorias</option>
+            </select>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="med-alerts-only" />
+              <span>Somente Alertas</span>
+            </label>
+          </div>
+          <div id="medications-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: MOVIMENTAÇÕES -->
+      <section id="tab-movimentacoes" class="tab-panel">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Registrar Movimentação</h3>
+                <p class="muted">Atualize o saldo com rastreabilidade automática</p>
+              </div>
+            </div>
+            <form id="movement-form" class="form-stack">
+              <div class="field">
+                <label for="mov-med-id">Medicamento</label>
+                <select id="mov-med-id" required></select>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="mov-type">Tipo</label>
+                  <select id="mov-type" required>
+                    <option value="ENTRADA">ENTRADA (Compra / Reposição)</option>
+                    <option value="SAIDA">SAÍDA (Dispensação / Uso)</option>
+                    <option value="AJUSTE">AJUSTE (Inventário)</option>
+                    <option value="DESCARTE_VENCIDO">DESCARTE VENCIDO</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mov-qty">Quantidade</label>
+                  <input id="mov-qty" type="number" min="1" value="10" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="mov-obs">Observação / Nota Fiscal</label>
+                <input id="mov-obs" type="text" placeholder="Ex: NF #5520 ou retirada ala clínica" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Confirmar Movimentação</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Histórico de Auditoria</h3>
+                <p class="muted">Registro completo de saldos anteriores e posteriores</p>
+              </div>
+            </div>
+            <div id="movements-table-wrap" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: RECEITAS -->
+      <section id="tab-receitas" class="tab-panel">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Emitir Receita Médica</h3>
+                <p class="muted">Vincule paciente, medicamento e posologia para dispensação</p>
+              </div>
+            </div>
+            <form id="receita-form" class="form-stack">
+              <div class="field">
+                <label for="rec-paciente">Paciente</label>
+                <select id="rec-paciente" required></select>
+              </div>
+              <div class="field">
+                <label for="rec-med">Medicamento</label>
+                <select id="rec-med" required></select>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="rec-qty">Quantidade Prescrita</label>
+                  <input id="rec-qty" type="number" min="1" value="14" required />
+                </div>
+                <div class="field">
+                  <label for="rec-validade">Validade (dias)</label>
+                  <input id="rec-validade" type="number" min="1" value="10" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="rec-posologia">Posologia / Instruções</label>
+                <input id="rec-posologia" type="text" placeholder="Ex: 1 comprimido a cada 12 horas por 7 dias" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Emitir Receita</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Receitas Cadastradas</h3>
+                <p class="muted">Ao dispensar, o sistema dá baixa automática no estoque</p>
+              </div>
+            </div>
+            <div id="receitas-list" class="cards-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ALARMES -->
+      <section id="tab-alarmes" class="tab-panel">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Novo Alarme de Dose</h3>
+                <p class="muted">Configure lembretes de horários para o paciente</p>
+              </div>
+            </div>
+            <form id="alarme-form" class="form-stack">
+              <div class="field">
+                <label for="alm-med">Medicamento</label>
+                <select id="alm-med" required></select>
+              </div>
+              <div class="field">
+                <label for="alm-horario">Horário da Dose</label>
+                <input id="alm-horario" type="time" value="08:00" required />
+              </div>
+              <div class="field">
+                <label for="alm-instrucao">Instrução de Uso</label>
+                <input id="alm-instrucao" type="text" placeholder="Ex: 1 cápsula após o café da manhã" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Adicionar Alarme</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Cronograma Diário do Paciente</h3>
+                <p class="muted">Marque as doses confirmadas no dia de hoje</p>
+              </div>
+            </div>
+            <div id="alarmes-list" class="alarmes-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL NOVO MEDICAMENTO -->
+  <div id="modal-new-med" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-med-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-med-title">Cadastrar Novo Medicamento</h3>
+        <button type="button" class="icon-close" id="btn-close-med-modal" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="new-med-form" class="form-stack">
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-nome">Nome Comercial</label>
+            <input id="nm-nome" type="text" placeholder="Ex: Ibuprofeno 600mg" required />
+          </div>
+          <div class="field">
+            <label for="nm-principio">Princípio Ativo</label>
+            <input id="nm-principio" type="text" placeholder="Ex: Ibuprofeno" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-codigo">Código de Barras (EAN)</label>
+            <input id="nm-codigo" type="text" placeholder="7891000100099" required />
+          </div>
+          <div class="field">
+            <label for="nm-categoria">Categoria</label>
+            <input id="nm-categoria" type="text" placeholder="Anti-inflamatório" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-dosagem">Dosagem</label>
+            <input id="nm-dosagem" type="text" placeholder="600 mg" required />
+          </div>
+          <div class="field">
+            <label for="nm-fabricante">Fabricante</label>
+            <input id="nm-fabricante" type="text" placeholder="Prati-Donaduzzi" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-lote">Lote</label>
+            <input id="nm-lote" type="text" placeholder="LOT-2026-X1" required />
+          </div>
+          <div class="field">
+            <label for="nm-validade">Data de Validade</label>
+            <input id="nm-validade" type="date" value="2028-06-30" required />
+          </div>
+        </div>
+        <div class="form-row three">
+          <div class="field">
+            <label for="nm-qtd">Estoque Inicial</label>
+            <input id="nm-qtd" type="number" min="0" value="80" required />
+          </div>
+          <div class="field">
+            <label for="nm-min">Estoque Mínimo</label>
+            <input id="nm-min" type="number" min="0" value="20" required />
+          </div>
+          <div class="field">
+            <label for="nm-unidade">Unidade</label>
+            <input id="nm-unidade" type="text" value="Comprimidos" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="nm-local">Localização Física</label>
+            <input id="nm-local" type="text" placeholder="Prateleira D-02" required />
+          </div>
+          <div class="field checkbox-field">
+            <label class="checkbox-pill">
+              <input id="nm-controlado" type="checkbox" />
+              <span>Medicamento Controlado (Tarja Preta/Retenção)</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-med-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Medicamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+  "usuarios": [
+    {
+      "id": "usr-1",
+      "nome": "Ana Paula Souza",
+      "email": "farmacia@unifan.edu.br",
+      "senha": "123456",
+      "perfil": "ADMIN_FARMACIA",
+      "registro": "CRF-GO 8412"
+    },
+    {
+      "id": "usr-2",
+      "nome": "Dr. Carlos Eduardo Mendes",
+      "email": "medico@unifan.edu.br",
+      "senha": "123456",
+      "perfil": "MEDICO",
+      "registro": "CRM-GO 19450"
+    },
+    {
+      "id": "usr-3",
+      "nome": "Lucas Ferreira Lima",
+      "email": "paciente@unifan.edu.br",
+      "senha": "123456",
+      "perfil": "PACIENTE",
+      "registro": "Prontuário #2026-089"
+    }
+  ],
+  "medicamentos": [
+    {
+      "id": "med-1",
+      "codigoBarras": "7891000100011",
+      "nome": "Amoxicilina 500mg",
+      "principioAtivo": "Amoxicilina Tri-hidratada",
+      "categoria": "Antibiótico",
+      "dosagem": "500 mg",
+      "fabricante": "Medley",
+      "lote": "LOT-2026-A1",
+      "dataValidade": "2027-06-15",
+      "quantidadeAtual": 140,
+      "estoqueMinimo": 40,
+      "unidadeMedida": "Cápsulas",
+      "localizacao": "Prateleira A-01",
+      "controlado": true
+    },
+    {
+      "id": "med-2",
+      "codigoBarras": "7891000100028",
+      "nome": "Dipirona Sódica 500mg",
+      "principioAtivo": "Dipirona Monoidratada",
+      "categoria": "Analgésico",
+      "dosagem": "500 mg",
+      "fabricante": "EMS",
+      "lote": "LOT-2026-B4",
+      "dataValidade": "2027-11-30",
+      "quantidadeAtual": 280,
+      "estoqueMinimo": 60,
+      "unidadeMedida": "Comprimidos",
+      "localizacao": "Prateleira B-02",
+      "controlado": false
+    },
+    {
+      "id": "med-3",
+      "codigoBarras": "7891000100035",
+      "nome": "Losartana Potássica 50mg",
+      "principioAtivo": "Losartana Potássica",
+      "categoria": "Anti-hipertensivo",
+      "dosagem": "50 mg",
+      "fabricante": "Neo Química",
+      "lote": "LOT-2026-C9",
+      "dataValidade": "2027-02-20",
+      "quantidadeAtual": 24,
+      "estoqueMinimo": 50,
+      "unidadeMedida": "Comprimidos",
+      "localizacao": "Prateleira C-04",
+      "controlado": false
+    },
+    {
+      "id": "med-4",
+      "codigoBarras": "7891000100042",
+      "nome": "Insulina NPH 100UI/mL",
+      "principioAtivo": "Insulina Humana NPH",
+      "categoria": "Endócrino",
+      "dosagem": "100 UI/mL",
+      "fabricante": "Novo Nordisk",
+      "lote": "LOT-2026-R2",
+      "dataValidade": "2026-12-28",
+      "quantidadeAtual": 12,
+      "estoqueMinimo": 20,
+      "unidadeMedida": "Frascos",
+      "localizacao": "Geladeira G-01",
+      "controlado": false
+    },
+    {
+      "id": "med-5",
+      "codigoBarras": "7891000100059",
+      "nome": "Omeprazol 20mg",
+      "principioAtivo": "Omeprazol",
+      "categoria": "Gástrico",
+      "dosagem": "20 mg",
+      "fabricante": "Eurofarma",
+      "lote": "LOT-2026-D7",
+      "dataValidade": "2028-03-18",
+      "quantidadeAtual": 195,
+      "estoqueMinimo": 45,
+      "unidadeMedida": "Cápsulas",
+      "localizacao": "Prateleira B-05",
+      "controlado": false
+    },
+    {
+      "id": "med-6",
+      "codigoBarras": "7891000100066",
+      "nome": "Clonazepam 2mg",
+      "principioAtivo": "Clonazepam",
+      "categoria": "Psicotrópico",
+      "dosagem": "2 mg",
+      "fabricante": "Roche",
+      "lote": "LOT-2026-P3",
+      "dataValidade": "2027-08-10",
+      "quantidadeAtual": 18,
+      "estoqueMinimo": 25,
+      "unidadeMedida": "Comprimidos",
+      "localizacao": "Cofre Controlados",
+      "controlado": true
+    }
+  ],
+  "movimentacoes": [
+    {
+      "id": "mov-1",
+      "medicamentoId": "med-1",
+      "medicamentoNome": "Amoxicilina 500mg",
+      "usuarioId": "usr-1",
+      "usuarioNome": "Ana Paula Souza",
+      "tipo": "ENTRADA",
+      "quantidade": 150,
+      "saldoAnterior": 0,
+      "saldoPosterior": 150,
+      "observacao": "Recebimento Nota Fiscal #4419 - Distribuidora Goiás",
+      "dataMovimentacao": "2026-11-28T09:15:00"
+    },
+    {
+      "id": "mov-2",
+      "medicamentoId": "med-1",
+      "medicamentoNome": "Amoxicilina 500mg",
+      "usuarioId": "usr-1",
+      "usuarioNome": "Ana Paula Souza",
+      "tipo": "SAIDA",
+      "quantidade": 10,
+      "saldoAnterior": 150,
+      "saldoPosterior": 140,
+      "observacao": "Dispensação ambulatorial - Receita REC-2026-001",
+      "dataMovimentacao": "2026-11-30T14:30:00"
+    },
+    {
+      "id": "mov-3",
+      "medicamentoId": "med-3",
+      "medicamentoNome": "Losartana Potássica 50mg",
+      "usuarioId": "usr-1",
+      "usuarioNome": "Ana Paula Souza",
+      "tipo": "SAIDA",
+      "quantidade": 36,
+      "saldoAnterior": 60,
+      "saldoPosterior": 24,
+      "observacao": "Saída para ala de cardiologia (estoque abaixo do mínimo)",
+      "dataMovimentacao": "2026-12-01T11:20:00"
+    }
+  ],
+  "receitas": [
+    {
+      "id": "rec-1",
+      "codigoReceita": "REC-2026-001",
+      "medicoId": "usr-2",
+      "medicoNome": "Dr. Carlos Eduardo Mendes",
+      "pacienteId": "usr-3",
+      "pacienteNome": "Lucas Ferreira Lima",
+      "medicamentoId": "med-1",
+      "medicamentoNome": "Amoxicilina 500mg",
+      "quantidadePrescrita": 21,
+      "posologia": "1 cápsula de 8 em 8 horas por 7 dias",
+      "dataEmissao": "2026-12-01",
+      "dataValidade": "2026-12-11",
+      "status": "PENDENTE"
+    },
+    {
+      "id": "rec-2",
+      "codigoReceita": "REC-2026-002",
+      "medicoId": "usr-2",
+      "medicoNome": "Dr. Carlos Eduardo Mendes",
+      "pacienteId": "usr-3",
+      "pacienteNome": "Lucas Ferreira Lima",
+      "medicamentoId": "med-5",
+      "medicamentoNome": "Omeprazol 20mg",
+      "quantidadePrescrita": 30,
+      "posologia": "1 cápsula em jejum pela manhã por 30 dias",
+      "dataEmissao": "2026-11-29",
+      "dataValidade": "2026-12-29",
+      "status": "DISPENSADA"
+    }
+  ],
+  "alarmes": [
+    {
+      "id": "alm-1",
+      "pacienteId": "usr-3",
+      "medicamentoId": "med-5",
+      "medicamentoNome": "Omeprazol 20mg",
+      "horario": "07:00",
+      "dosagemInstrucao": "1 cápsula em jejum (antes do café)",
+      "ativo": true,
+      "tomadoHoje": true,
+      "ultimaConfirmacao": "2026-12-02 07:04"
+    },
+    {
+      "id": "alm-2",
+      "pacienteId": "usr-3",
+      "medicamentoId": "med-1",
+      "medicamentoNome": "Amoxicilina 500mg",
+      "horario": "14:00",
+      "dosagemInstrucao": "1 cápsula com água (ciclo 8/8h)",
+      "ativo": true,
+      "tomadoHoje": false,
+      "ultimaConfirmacao": ""
+    },
+    {
+      "id": "alm-3",
+      "pacienteId": "usr-3",
+      "medicamentoId": "med-3",
+      "medicamentoNome": "Losartana Potássica 50mg",
+      "horario": "20:00",
+      "dosagemInstrucao": "1 comprimido após o jantar",
+      "ativo": true,
+      "tomadoHoje": false,
+      "ultimaConfirmacao": ""
+    }
+  ]
+}

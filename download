@@ -1,0 +1,27 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Maven / Gradle
+target/
+build/
+.gradle/
+
+# Java compiled classes
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+hs_err_pid*
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env
+*.local

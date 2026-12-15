@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net" modified="2026-11-03T19:00:00.000Z" agent="MedStock UNIFAN" version="24.7.17">
+  <diagram id="uc-medstock" name="Diagrama de Caso de Uso - MedStock UNIFAN">
+    <mxGraphModel dx="1280" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Diagrama de Caso de Uso (UML) — MedStock UNIFAN (ESN3/2026-2)" style="text;html=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="210" y="15" width="740" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="Sistema MedStock UNIFAN" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#f8fafc;strokeColor=#0f766e;strokeWidth=2;fontColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry x="250" y="60" width="660" height="720" as="geometry" />
+        </mxCell>
+
+        <!-- Atores -->
+        <mxCell id="actor-user" value="Usuário&#xa;(Abstrato)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#e2e8f0;strokeColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="40" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-farm" value="Farmacêutico /&#xa;Estoque" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ccfbf1;strokeColor=#0f766e;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="290" width="40" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-med" value="Médico&#xa;Prescritor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="510" width="40" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-pac" value="Paciente" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fef3c7;strokeColor=#b45309;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="470" width="40" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de Uso -->
+        <mxCell id="uc01" value="UC01: Autenticar no Sistema&#xa;(E-mail / Perfil)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="95" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc02" value="UC02: Visualizar Dashboard&#xa;e Alertas de Estoque" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc03" value="UC03: Gerenciar Medicamentos&#xa;(Cadastrar, Buscar, Excluir)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="190" width="225" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc04" value="UC04: Movimentar Estoque&#xa;(Entrada, Saída, Ajuste, Descarte)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="290" width="235" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc05" value="UC05: Validar Saldo Disponível&#xa;(Bloquear Estoque Negativo)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="290" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc06" value="UC06: Consultar Auditoria&#xa;de Movimentações" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="385" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc07" value="UC07: Dispensar Receita Médica&#xa;e Baixar Estoque" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="615" y="395" width="235" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc08" value="UC08: Emitir Receita Médica" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="510" width="215" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc09" value="UC09: Consultar Receitas&#xa;Médicas" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="615" y="510" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc10" value="UC10: Gerenciar Alarmes&#xa;de Horários de Doses" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b45309;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="615" y="610" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc11" value="UC11: Confirmar Dose&#xa;Tomada no Dia" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b45309;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="680" width="210" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Generalizações dos Atores -->
+        <mxCell id="gen-farm" style="endArrow=block;endFill=0;html=1;strokeColor=#475569;" edge="1" parent="1" source="actor-farm" target="actor-user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-med" style="endArrow=block;endFill=0;html=1;strokeColor=#475569;" edge="1" parent="1" source="actor-med" target="actor-user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="40" y="545"/><mxPoint x="40" y="138"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen-pac" style="endArrow=block;endFill=0;html=1;strokeColor=#475569;" edge="1" parent="1" source="actor-pac" target="actor-user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1040" y="30"/><mxPoint x="100" y="30"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Associações -->
+        <mxCell id="a1" style="endArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="actor-user" target="uc01"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" style="endArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="actor-farm" target="uc02"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" style="endArrow=none;html=1;strokeColor=#0f766e;" edge="1" parent="1" source="actor-farm" target="uc03"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a4" style="endArrow=none;html=1;strokeColor=#0f766e;" edge="1" parent="1" source="actor-farm" target="uc04"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a5" style="endArrow=none;html=1;strokeColor=#0f766e;" edge="1" parent="1" source="actor-farm" target="uc06"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a6" style="endArrow=none;html=1;strokeColor=#0f766e;" edge="1" parent="1" source="actor-farm" target="uc07"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a7" style="endArrow=none;html=1;strokeColor=#1d4ed8;" edge="1" parent="1" source="actor-med" target="uc08"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a8" style="endArrow=none;html=1;strokeColor=#1d4ed8;" edge="1" parent="1" source="actor-med" target="uc09"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a9" style="endArrow=none;html=1;strokeColor=#b45309;" edge="1" parent="1" source="actor-pac" target="uc09"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a10" style="endArrow=none;html=1;strokeColor=#b45309;" edge="1" parent="1" source="actor-pac" target="uc10"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a11" style="endArrow=none;html=1;strokeColor=#b45309;" edge="1" parent="1" source="actor-pac" target="uc11"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Include / Extend -->
+        <mxCell id="inc1" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeColor=#0f766e;fontSize=11;" edge="1" parent="1" source="uc04" target="uc05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc2" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeColor=#0f766e;fontSize=11;" edge="1" parent="1" source="uc07" target="uc04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext1" value="&amp;laquo;extend&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeColor=#b45309;fontSize=11;" edge="1" parent="1" source="uc11" target="uc10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

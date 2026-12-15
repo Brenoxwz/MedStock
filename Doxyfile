@@ -1,0 +1,15 @@
+# Doxyfile - Configuração Doxygen para o projeto MedStock UNIFAN
+PROJECT_NAME           = "MedStock UNIFAN"
+PROJECT_NUMBER         = "v1.0"
+PROJECT_BRIEF          = "Sistema de Controle de Estoque de Medicamentos, Receitas e Doses (UNIFAN ESN3/2026-2)"
+OUTPUT_DIRECTORY       = docs/doxygen
+OUTPUT_LANGUAGE        = Portuguese
+OPTIMIZE_OUTPUT_JAVA   = YES
+JAVADOC_AUTOBRIEF      = YES
+INPUT                  = src/main/java
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+QUIET                  = YES
+

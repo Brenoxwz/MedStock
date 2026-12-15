@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" modified="2026-11-05T14:00:00.000Z" agent="MedStock UNIFAN" version="24.7.17">
+  <diagram id="wf-medstock" name="Wireframes Principais - MedStock UNIFAN">
+    <mxGraphModel dx="1440" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wf-title" value="Protótipo de Interface (Wireframes) — MedStock UNIFAN" style="text;html=1;fontSize=17;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="340" y="15" width="700" height="30" as="geometry" />
+        </mxCell>
+        <!-- Tela 1: Login -->
+        <mxCell id="scr-login" value="1. Tela de Login &amp; Acesso Rápido (3 Perfis)" style="swimlane;fontStyle=1;startSize=24;fillColor=#f8fafc;strokeColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="420" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-login-hero" value="Logo MedStock UNIFAN&#xa;Resumo do Sistema&#xa;4 Cards de Funcionalidades" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#0f766e;" vertex="1" parent="scr-login">
+          <mxGeometry x="15" y="40" width="180" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-login-form" value="E-mail institucional&#xa;[ input ]&#xa;Senha [ input ]&#xa;[ Botão Entrar ]&#xa;--- Acesso Rápido ---&#xa;[ Farmacêutico ] [ Médico ] [ Paciente ]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" vertex="1" parent="scr-login">
+          <mxGeometry x="210" y="40" width="195" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Tela 2: Dashboard -->
+        <mxCell id="scr-dash" value="2. Painel Geral (Dashboard)" style="swimlane;fontStyle=1;startSize=24;fillColor=#f8fafc;strokeColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry x="480" y="60" width="430" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-dash-side" value="Sidebar&#xa;- Painel&#xa;- Medicamentos&#xa;- Movimentações&#xa;- Receitas&#xa;- Alarmes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;fontColor=#ffffff;" vertex="1" parent="scr-dash">
+          <mxGeometry x="10" y="35" width="95" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-dash-kpis" value="KPIs: Total Itens | Unidades | Estoque Baixo | Vencimentos | Receitas | Alarmes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;" vertex="1" parent="scr-dash">
+          <mxGeometry x="115" y="35" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-dash-body" value="Níveis vs Mínimo (Barras)  |  Alertas Prioritários (+ Repor 30)&#xa;Tabela de Últimas Movimentações" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" vertex="1" parent="scr-dash">
+          <mxGeometry x="115" y="100" width="300" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Tela 3: Listagem de Medicamentos -->
+        <mxCell id="scr-meds" value="3. Medicamentos &amp; Estoque" style="swimlane;fontStyle=1;startSize=24;fillColor=#f8fafc;strokeColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry x="940" y="60" width="430" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-meds-body" value="[ Busca EAN / Nome / Lote ] [ Categoria ] [ Somente Alertas ] [ + Novo ]&#xa;---------------------------------------------------------------&#xa;Tabela: Medicamento | Lote | Validade | Saldo / Mín | Status | Ações (+10/-5/Excluir)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" vertex="1" parent="scr-meds">
+          <mxGeometry x="15" y="40" width="400" height="205" as="geometry" />
+        </mxCell>
+
+        <!-- Tela 4: Movimentações -->
+        <mxCell id="scr-mov" value="4. Movimentações &amp; Auditoria" style="swimlane;fontStyle=1;startSize=24;fillColor=#f8fafc;strokeColor=#0e7490;" vertex="1" parent="1">
+          <mxGeometry x="30" y="350" width="420" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-mov-body" value="Formulário: Medicamento | Tipo (ENTRADA/SAIDA/AJUSTE/DESCARTE) | Qtd | Obs&#xa;---------------------------------------------------------------&#xa;Auditoria: Data | Item | Tipo | Qtd | Saldo Ant -> Post | Operador" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" vertex="1" parent="scr-mov">
+          <mxGeometry x="15" y="40" width="390" height="185" as="geometry" />
+        </mxCell>
+
+        <!-- Tela 5: Receitas -->
+        <mxCell id="scr-rec" value="5. Receitas Médicas (Prescrição &amp; Dispensação)" style="swimlane;fontStyle=1;startSize=24;fillColor=#f8fafc;strokeColor=#1d4ed8;" vertex="1" parent="1">
+          <mxGeometry x="480" y="350" width="430" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-rec-body" value="Médico: Emitir Receita (Paciente, Medicamento, Qtd, Posologia, Validade)&#xa;---------------------------------------------------------------&#xa;Lista de Receitas: Código | Status (PENDENTE / DISPENSADA)&#xa;Farmacêutico: [ Dispensar &amp; Baixar Estoque ]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" vertex="1" parent="scr-rec">
+          <mxGeometry x="15" y="40" width="400" height="185" as="geometry" />
+        </mxCell>
+
+        <!-- Tela 6: Alarmes -->
+        <mxCell id="scr-alm" value="6. Alarmes de Doses (Paciente)" style="swimlane;fontStyle=1;startSize=24;fillColor=#f8fafc;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="940" y="350" width="430" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="scr-alm-body" value="Novo Alarme: Medicamento | Horário (HH:MM) | Instrução de Dosagem&#xa;---------------------------------------------------------------&#xa;Cards ordenados por horário: 07:00 | 14:00 | 20:00&#xa;[ Confirmar Dose Tomada ] / [ Remover ]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;" vertex="1" parent="scr-alm">
+          <mxGeometry x="15" y="40" width="400" height="185" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

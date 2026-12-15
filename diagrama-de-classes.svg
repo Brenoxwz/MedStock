@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1060" viewBox="0 0 1540 1060" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1540" height="1060" fill="#ffffff"/>
+  <text x="770" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Diagrama de Classes (UML) — MedStock UNIFAN</text>
+  <text x="770" y="56" text-anchor="middle" font-size="13" fill="#475569">UNIFAN • Engenharia de Software II • Prof. Cláudio • Turma ESN3/2026-2 • Breno dos Santos Cambraia</text>
+
+  <!-- Layer 1: Server & Main -->
+  <rect x="25" y="74" width="1490" height="185" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="40" y="96" font-size="12" font-weight="700" fill="#475569">package br.edu.unifan.medstock &amp; server</text>
+
+  <!-- Main -->
+  <g transform="translate(45, 110)">
+    <rect width="230" height="125" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="230" height="28" rx="4" fill="#0f766e"/>
+    <text x="115" y="19" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Main</text>
+    <line x1="0" y1="60" x2="230" y2="60" stroke="#cbd5e1"/>
+    <text x="10" y="48" font-size="11.5" fill="#1e293b">- PORT : int = 8080</text>
+    <text x="10" y="82" font-size="11.5" fill="#1e293b">+ main(args : String[]) : void</text>
+  </g>
+
+  <!-- ApiController -->
+  <g transform="translate(335, 108)">
+    <rect width="610" height="135" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="610" height="28" rx="4" fill="#0f766e"/>
+    <text x="305" y="19" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">ApiController</text>
+    <line x1="0" y1="74" x2="610" y2="74" stroke="#cbd5e1"/>
+    <text x="10" y="45" font-size="11.5" fill="#1e293b">- repository : MedStockRepository   - authService : AuthService</text>
+    <text x="10" y="63" font-size="11.5" fill="#1e293b">- estoqueService : EstoqueService   - receitaService : ReceitaService   - alarmeService : AlarmeService</text>
+    <text x="10" y="93" font-size="11.5" fill="#1e293b">+ registerRoutes(server : HttpServer) : void</text>
+    <text x="10" y="111" font-size="11.5" fill="#1e293b">- handleApi(exchange : HttpExchange) : void</text>
+    <text x="10" y="127" font-size="11.5" fill="#1e293b">- handleStatic(exchange : HttpExchange) : void</text>
+  </g>
+
+  <!-- JsonUtil -->
+  <g transform="translate(1015, 110)">
+    <rect width="475" height="125" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="475" height="28" rx="4" fill="#0f766e"/>
+    <text x="237" y="19" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">JsonUtil «utility»</text>
+    <line x1="0" y1="54" x2="475" y2="54" stroke="#cbd5e1"/>
+    <text x="10" y="46" font-size="11.5" fill="#64748b">- JsonUtil()</text>
+    <text x="10" y="74" font-size="11.5" fill="#1e293b">+ stringify(value : Object) : String</text>
+    <text x="10" y="92" font-size="11.5" fill="#1e293b">+ parse(json : String) : Object</text>
+    <text x="10" y="110" font-size="11.5" fill="#1e293b">+ parseObject(json : String) : Map&lt;String, Object&gt;</text>
+  </g>
+
+  <!-- Layer 2: Services & Repository -->
+  <rect x="25" y="280" width="1490" height="235" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="40" y="302" font-size="12" font-weight="700" fill="#0e7490">package br.edu.unifan.medstock.service &amp; repository</text>
+
+  <!-- AuthService -->
+  <g transform="translate(45, 316)">
+    <rect width="315" height="92" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.8"/>
+    <rect width="315" height="26" rx="4" fill="#0e7490"/>
+    <text x="157" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">AuthService</text>
+    <line x1="0" y1="52" x2="315" y2="52" stroke="#cbd5e1"/>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- repository : MedStockRepository</text>
+    <text x="10" y="72" font-size="11" fill="#1e293b">+ autenticar(email, senha) : Optional&lt;Usuario&gt;</text>
+  </g>
+
+  <!-- MedStockRepository -->
+  <g transform="translate(45, 420)">
+    <rect width="315" height="82" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.8"/>
+    <rect width="315" height="26" rx="4" fill="#0e7490"/>
+    <text x="157" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">MedStockRepository</text>
+    <line x1="0" y1="50" x2="315" y2="50" stroke="#cbd5e1"/>
+    <text x="10" y="42" font-size="11" fill="#1e293b">- storagePath : Path</text>
+    <text x="10" y="68" font-size="11" fill="#1e293b">+ save() : void   + find*ById/Email() : Optional</text>
+  </g>
+
+  <!-- EstoqueService -->
+  <g transform="translate(385, 316)">
+    <rect width="410" height="186" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.8"/>
+    <rect width="410" height="26" rx="4" fill="#0e7490"/>
+    <text x="205" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">EstoqueService</text>
+    <line x1="0" y1="52" x2="410" y2="52" stroke="#cbd5e1"/>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- repository : MedStockRepository</text>
+    <text x="10" y="70" font-size="11" fill="#1e293b">+ listarMedicamentos() : List&lt;Medicamento&gt;</text>
+    <text x="10" y="88" font-size="11" fill="#1e293b">+ listarAlertasEstoqueBaixo() : List&lt;Medicamento&gt;</text>
+    <text x="10" y="106" font-size="11" fill="#1e293b">+ listarProximosVencimentos(dias : int) : List&lt;Medicamento&gt;</text>
+    <text x="10" y="124" font-size="11" fill="#1e293b">+ cadastrarMedicamento(novo, op) : Medicamento</text>
+    <text x="10" y="142" font-size="11" fill="#1e293b">+ movimentarEstoque(medId, tipo, qtd, obs, op) : Movimentacao</text>
+    <text x="10" y="160" font-size="11" fill="#1e293b">+ removerMedicamento(medicamentoId : String) : void</text>
+  </g>
+
+  <!-- ReceitaService -->
+  <g transform="translate(820, 316)">
+    <rect width="340" height="150" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.8"/>
+    <rect width="340" height="26" rx="4" fill="#0e7490"/>
+    <text x="170" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">ReceitaService</text>
+    <line x1="0" y1="66" x2="340" y2="66" stroke="#cbd5e1"/>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- repository : MedStockRepository</text>
+    <text x="10" y="60" font-size="11" fill="#1e293b">- estoqueService : EstoqueService</text>
+    <text x="10" y="84" font-size="11" fill="#1e293b">+ listarReceitas() : List&lt;Receita&gt;</text>
+    <text x="10" y="102" font-size="11" fill="#1e293b">+ emitirReceita(medId, pacId, ...) : Receita</text>
+    <text x="10" y="120" font-size="11" fill="#1e293b">+ dispensarReceita(id, farmaceutico) : Receita</text>
+  </g>
+
+  <!-- AlarmeService -->
+  <g transform="translate(1185, 316)">
+    <rect width="305" height="150" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.8"/>
+    <rect width="305" height="26" rx="4" fill="#0e7490"/>
+    <text x="152" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">AlarmeService</text>
+    <line x1="0" y1="52" x2="305" y2="52" stroke="#cbd5e1"/>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- repository : MedStockRepository</text>
+    <text x="10" y="72" font-size="11" fill="#1e293b">+ listarAlarmes() : List&lt;AlarmeDose&gt;</text>
+    <text x="10" y="90" font-size="11" fill="#1e293b">+ criarAlarme(...) : AlarmeDose</text>
+    <text x="10" y="108" font-size="11" fill="#1e293b">+ alternarDoseTomada(id) : AlarmeDose</text>
+    <text x="10" y="126" font-size="11" fill="#1e293b">+ removerAlarme(alarmeId : String) : void</text>
+  </g>
+
+  <!-- Layer 3: Model -->
+  <rect x="25" y="535" width="1490" height="500" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="40" y="557" font-size="12" font-weight="700" fill="#166534">package br.edu.unifan.medstock.model</text>
+
+  <!-- PerfilUsuario -->
+  <g transform="translate(45, 575)">
+    <rect width="215" height="125" rx="4" fill="#fefce8" stroke="#a16207" stroke-width="1.8"/>
+    <rect width="215" height="36" rx="4" fill="#a16207"/>
+    <text x="107" y="15" text-anchor="middle" fill="#fef08a" font-size="10.5">«enumeration»</text>
+    <text x="107" y="30" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">PerfilUsuario</text>
+    <text x="10" y="54" font-size="11" fill="#1e293b">ADMIN_FARMACIA</text>
+    <text x="10" y="70" font-size="11" fill="#1e293b">MEDICO</text>
+    <text x="10" y="86" font-size="11" fill="#1e293b">PACIENTE</text>
+    <line x1="0" y1="96" x2="215" y2="96" stroke="#fde047"/>
+    <text x="10" y="114" font-size="11" fill="#1e293b">+ getDescricao() : String</text>
+  </g>
+
+  <!-- Usuario -->
+  <g transform="translate(45, 730)">
+    <rect width="215" height="165" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+    <rect width="215" height="26" rx="4" fill="#15803d"/>
+    <text x="107" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Usuario</text>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- id : String</text>
+    <text x="10" y="60" font-size="11" fill="#1e293b">- nome : String</text>
+    <text x="10" y="76" font-size="11" fill="#1e293b">- email : String</text>
+    <text x="10" y="92" font-size="11" fill="#1e293b">- senha : String</text>
+    <text x="10" y="108" font-size="11" fill="#1e293b">- perfil : PerfilUsuario</text>
+    <text x="10" y="124" font-size="11" fill="#1e293b">- registro : String</text>
+    <line x1="0" y1="134" x2="215" y2="134" stroke="#cbd5e1"/>
+    <text x="10" y="152" font-size="11" fill="#1e293b">+ getters / setters()</text>
+  </g>
+
+  <!-- Medicamento -->
+  <g transform="translate(290, 575)">
+    <rect width="285" height="335" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+    <rect width="285" height="26" rx="4" fill="#15803d"/>
+    <text x="142" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Medicamento</text>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- id : String</text>
+    <text x="10" y="60" font-size="11" fill="#1e293b">- codigoBarras : String</text>
+    <text x="10" y="76" font-size="11" fill="#1e293b">- nome : String</text>
+    <text x="10" y="92" font-size="11" fill="#1e293b">- principioAtivo : String</text>
+    <text x="10" y="108" font-size="11" fill="#1e293b">- categoria : String</text>
+    <text x="10" y="124" font-size="11" fill="#1e293b">- dosagem : String</text>
+    <text x="10" y="140" font-size="11" fill="#1e293b">- fabricante : String</text>
+    <text x="10" y="156" font-size="11" fill="#1e293b">- lote : String</text>
+    <text x="10" y="172" font-size="11" fill="#1e293b">- dataValidade : String</text>
+    <text x="10" y="188" font-size="11" fill="#1e293b">- quantidadeAtual : int</text>
+    <text x="10" y="204" font-size="11" fill="#1e293b">- estoqueMinimo : int</text>
+    <text x="10" y="220" font-size="11" fill="#1e293b">- unidadeMedida : String</text>
+    <text x="10" y="236" font-size="11" fill="#1e293b">- localizacao : String</text>
+    <text x="10" y="252" font-size="11" fill="#1e293b">- controlado : boolean</text>
+    <line x1="0" y1="262" x2="285" y2="262" stroke="#cbd5e1"/>
+    <text x="10" y="280" font-size="11" fill="#0f766e" font-weight="600">+ isEstoqueBaixo() : boolean</text>
+    <text x="10" y="298" font-size="11" fill="#0f766e" font-weight="600">+ isProximoVencimento(dias : int) : boolean</text>
+    <text x="10" y="316" font-size="11" fill="#0f766e" font-weight="600">+ isVencido() : boolean</text>
+  </g>
+
+  <!-- TipoMovimentacao -->
+  <g transform="translate(615, 575)">
+    <rect width="235" height="115" rx="4" fill="#fefce8" stroke="#a16207" stroke-width="1.8"/>
+    <rect width="235" height="36" rx="4" fill="#a16207"/>
+    <text x="117" y="15" text-anchor="middle" fill="#fef08a" font-size="10.5">«enumeration»</text>
+    <text x="117" y="30" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">TipoMovimentacao</text>
+    <text x="10" y="54" font-size="11" fill="#1e293b">ENTRADA</text>
+    <text x="10" y="70" font-size="11" fill="#1e293b">SAIDA</text>
+    <text x="10" y="86" font-size="11" fill="#1e293b">AJUSTE</text>
+    <text x="10" y="102" font-size="11" fill="#1e293b">DESCARTE_VENCIDO</text>
+  </g>
+
+  <!-- MovimentacaoEstoque -->
+  <g transform="translate(615, 725)">
+    <rect width="235" height="230" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+    <rect width="235" height="26" rx="4" fill="#15803d"/>
+    <text x="117" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">MovimentacaoEstoque</text>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- id : String</text>
+    <text x="10" y="60" font-size="11" fill="#1e293b">- medicamentoId : String</text>
+    <text x="10" y="76" font-size="11" fill="#1e293b">- medicamentoNome : String</text>
+    <text x="10" y="92" font-size="11" fill="#1e293b">- usuarioId : String</text>
+    <text x="10" y="108" font-size="11" fill="#1e293b">- usuarioNome : String</text>
+    <text x="10" y="124" font-size="11" fill="#1e293b">- tipo : TipoMovimentacao</text>
+    <text x="10" y="140" font-size="11" fill="#1e293b">- quantidade : int</text>
+    <text x="10" y="156" font-size="11" fill="#1e293b">- saldoAnterior : int</text>
+    <text x="10" y="172" font-size="11" fill="#1e293b">- saldoPosterior : int</text>
+    <text x="10" y="188" font-size="11" fill="#1e293b">- observacao : String</text>
+    <text x="10" y="204" font-size="11" fill="#1e293b">- dataMovimentacao : String</text>
+  </g>
+
+  <!-- Receita -->
+  <g transform="translate(895, 575)">
+    <rect width="275" height="270" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+    <rect width="275" height="26" rx="4" fill="#15803d"/>
+    <text x="137" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Receita</text>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- id : String</text>
+    <text x="10" y="60" font-size="11" fill="#1e293b">- codigoReceita : String</text>
+    <text x="10" y="76" font-size="11" fill="#1e293b">- medicoId : String</text>
+    <text x="10" y="92" font-size="11" fill="#1e293b">- medicoNome : String</text>
+    <text x="10" y="108" font-size="11" fill="#1e293b">- pacienteId : String</text>
+    <text x="10" y="124" font-size="11" fill="#1e293b">- pacienteNome : String</text>
+    <text x="10" y="140" font-size="11" fill="#1e293b">- medicamentoId : String</text>
+    <text x="10" y="156" font-size="11" fill="#1e293b">- medicamentoNome : String</text>
+    <text x="10" y="172" font-size="11" fill="#1e293b">- quantidadePrescrita : int</text>
+    <text x="10" y="188" font-size="11" fill="#1e293b">- posologia : String</text>
+    <text x="10" y="204" font-size="11" fill="#1e293b">- dataEmissao : String</text>
+    <text x="10" y="220" font-size="11" fill="#1e293b">- dataValidade : String</text>
+    <text x="10" y="236" font-size="11" fill="#1e293b">- status : String</text>
+    <line x1="0" y1="244" x2="275" y2="244" stroke="#cbd5e1"/>
+    <text x="10" y="261" font-size="11" fill="#1e293b">+ getters / setters()</text>
+  </g>
+
+  <!-- AlarmeDose -->
+  <g transform="translate(1210, 575)">
+    <rect width="280" height="220" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+    <rect width="280" height="26" rx="4" fill="#15803d"/>
+    <text x="140" y="18" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">AlarmeDose</text>
+    <text x="10" y="44" font-size="11" fill="#1e293b">- id : String</text>
+    <text x="10" y="60" font-size="11" fill="#1e293b">- pacienteId : String</text>
+    <text x="10" y="76" font-size="11" fill="#1e293b">- medicamentoId : String</text>
+    <text x="10" y="92" font-size="11" fill="#1e293b">- medicamentoNome : String</text>
+    <text x="10" y="108" font-size="11" fill="#1e293b">- horario : String</text>
+    <text x="10" y="124" font-size="11" fill="#1e293b">- dosagemInstrucao : String</text>
+    <text x="10" y="140" font-size="11" fill="#1e293b">- ativo : boolean</text>
+    <text x="10" y="156" font-size="11" fill="#1e293b">- tomadoHoje : boolean</text>
+    <text x="10" y="172" font-size="11" fill="#1e293b">- ultimaConfirmacao : String</text>
+    <line x1="0" y1="184" x2="280" y2="184" stroke="#cbd5e1"/>
+    <text x="10" y="204" font-size="11" fill="#1e293b">+ getters / setters()</text>
+  </g>
+
+  <!-- Connectors -->
+  <line x1="275" y1="172" x2="332" y2="172" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowTeal)"/>
+  <line x1="945" y1="172" x2="1012" y2="172" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowTeal)"/>
+
+  <line x1="430" y1="243" x2="220" y2="313" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="590" y1="243" x2="590" y2="313" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="750" y1="243" x2="960" y2="313" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="880" y1="243" x2="1320" y2="313" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+
+  <line x1="795" y1="390" x2="818" y2="390" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="152" y1="730" x2="152" y2="703" stroke="#a16207" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="732" y1="725" x2="732" y2="693" stroke="#a16207" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Cardinalities -->
+  <line x1="575" y1="785" x2="612" y2="785" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="582" y="777" font-size="11" fill="#15803d" font-weight="700">1</text>
+  <text x="602" y="777" font-size="11" fill="#15803d" font-weight="700">*</text>
+
+  <path d="M 260 875 L 595 875 L 612 875" fill="none" stroke="#15803d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="270" y="867" font-size="11" fill="#15803d" font-weight="700">1</text>
+  <text x="598" y="867" font-size="11" fill="#15803d" font-weight="700">*</text>
+</svg>
+

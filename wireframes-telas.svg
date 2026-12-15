@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="660" viewBox="0 0 1360 660" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1360" height="660" fill="#ffffff"/>
+  <text x="680" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Protótipo de Interface (Wireframes das Telas Principais) — MedStock UNIFAN</text>
+  <text x="680" y="54" text-anchor="middle" font-size="12" fill="#475569">Etapa 3 do Planejamento de Sprints • Guia Visual para Implementação Java + HTML5/CSS3/JS</text>
+
+  <!-- 1. Login -->
+  <g transform="translate(30, 75)">
+    <rect width="415" height="260" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+    <rect width="415" height="28" rx="8" fill="#0f766e"/>
+    <text x="14" y="19" fill="#ffffff" font-size="12.5" font-weight="700">1. Tela de Login &amp; Acesso Rápido</text>
+    <rect x="14" y="42" width="175" height="202" rx="6" fill="#ecfeff" stroke="#99f6e4"/>
+    <text x="101" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">MedStock UNIFAN</text>
+    <rect x="28" y="95" width="145" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="100" y="111" text-anchor="middle" font-size="10.5" fill="#475569">Controle de Lotes</text>
+    <rect x="28" y="127" width="145" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="100" y="143" text-anchor="middle" font-size="10.5" fill="#475569">Baixa por Receita</text>
+    <rect x="28" y="159" width="145" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="100" y="175" text-anchor="middle" font-size="10.5" fill="#475569">Alarmes de Doses</text>
+    <rect x="28" y="191" width="145" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="100" y="207" text-anchor="middle" font-size="10.5" fill="#475569">Auditoria Completa</text>
+
+    <rect x="202" y="42" width="198" height="202" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="301" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Acessar Sistema</text>
+    <rect x="216" y="76" width="170" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="224" y="91" font-size="10" fill="#64748b">E-mail institucional</text>
+    <rect x="216" y="104" width="170" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="224" y="119" font-size="10" fill="#64748b">Senha (••••••)</text>
+    <rect x="216" y="132" width="170" height="24" rx="4" fill="#0f766e"/>
+    <text x="301" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Entrar no MedStock</text>
+    <text x="301" y="172" text-anchor="middle" font-size="9.5" fill="#64748b">Acesso Rápido por Perfil</text>
+    <rect x="216" y="179" width="170" height="17" rx="3" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="301" y="191" text-anchor="middle" font-size="9.5" fill="#0f766e">Farmacêutico / Estoque</text>
+    <rect x="216" y="200" width="170" height="17" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="301" y="212" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Médico Prescritor</text>
+    <rect x="216" y="221" width="170" height="17" rx="3" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="301" y="233" text-anchor="middle" font-size="9.5" fill="#b45309">Paciente (Alarmes)</text>
+  </g>
+
+  <!-- 2. Dashboard -->
+  <g transform="translate(472, 75)">
+    <rect width="415" height="260" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+    <rect width="415" height="28" rx="8" fill="#0f766e"/>
+    <text x="14" y="19" fill="#ffffff" font-size="12.5" font-weight="700">2. Painel Geral (Dashboard)</text>
+    <rect x="12" y="40" width="88" height="206" rx="5" fill="#0f172a"/>
+    <text x="56" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#5eead4">MedStock</text>
+    <text x="20" y="92" font-size="10" fill="#ffffff">• Painel Geral</text>
+    <text x="20" y="112" font-size="10" fill="#cbd5e1">• Medicamentos</text>
+    <text x="20" y="132" font-size="10" fill="#cbd5e1">• Movimentações</text>
+    <text x="20" y="152" font-size="10" fill="#cbd5e1">• Receitas</text>
+    <text x="20" y="172" font-size="10" fill="#cbd5e1">• Alarmes</text>
+    <rect x="20" y="215" width="72" height="20" rx="4" fill="#334155"/>
+    <text x="56" y="229" text-anchor="middle" font-size="9.5" fill="#ffffff">Trocar Perfil</text>
+
+    <rect x="110" y="40" width="90" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="155" y="58" text-anchor="middle" font-size="9.5" fill="#64748b">Itens</text>
+    <text x="155" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">6</text>
+    <rect x="208" y="40" width="94" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="255" y="58" text-anchor="middle" font-size="9.5" fill="#64748b">Unidades</text>
+    <text x="255" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">669</text>
+    <rect x="310" y="40" width="94" height="42" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="357" y="58" text-anchor="middle" font-size="9.5" fill="#b91c1c">Alertas</text>
+    <text x="357" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">3</text>
+
+    <rect x="110" y="92" width="145" height="82" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="182" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Níveis vs. Mínimo</text>
+    <rect x="122" y="122" width="110" height="10" rx="3" fill="#0f766e"/>
+    <rect x="122" y="138" width="45" height="10" rx="3" fill="#dc2626"/>
+    <rect x="122" y="154" width="90" height="10" rx="3" fill="#0f766e"/>
+
+    <rect x="263" y="92" width="141" height="82" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="333" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Alertas Prioritários</text>
+    <rect x="273" y="122" width="120" height="20" rx="3" fill="#fef2f2"/>
+    <text x="333" y="136" text-anchor="middle" font-size="9" fill="#991b1b">Losartana [+ Repor 30]</text>
+    <rect x="273" y="147" width="120" height="20" rx="3" fill="#fef2f2"/>
+    <text x="333" y="161" text-anchor="middle" font-size="9" fill="#991b1b">Insulina [+ Repor 30]</text>
+
+    <rect x="110" y="182" width="294" height="64" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="257" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Últimas Movimentações Auditáveis</text>
+    <text x="257" y="222" text-anchor="middle" font-size="9.5" fill="#475569">ENTRADA / SAIDA • Saldo Anterior → Posterior • Operador</text>
+  </g>
+
+  <!-- 3. Medicamentos -->
+  <g transform="translate(914, 75)">
+    <rect width="415" height="260" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+    <rect width="415" height="28" rx="8" fill="#0f766e"/>
+    <text x="14" y="19" fill="#ffffff" font-size="12.5" font-weight="700">3. Medicamentos &amp; Estoque</text>
+    <rect x="14" y="42" width="185" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="22" y="58" font-size="10" fill="#64748b">Buscar nome, EAN ou lote...</text>
+    <rect x="206" y="42" width="90" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="251" y="58" text-anchor="middle" font-size="10" fill="#475569">Categoria</text>
+    <rect x="303" y="42" width="98" height="24" rx="4" fill="#0f766e"/>
+    <text x="352" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">+ Novo Item</text>
+
+    <rect x="14" y="76" width="387" height="170" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="14" y="76" width="387" height="26" rx="4" fill="#f1f5f9"/>
+    <text x="24" y="93" font-size="10" font-weight="700" fill="#0f172a">Medicamento</text>
+    <text x="150" y="93" font-size="10" font-weight="700" fill="#0f172a">Lote/Val.</text>
+    <text x="235" y="93" font-size="10" font-weight="700" fill="#0f172a">Saldo</text>
+    <text x="295" y="93" font-size="10" font-weight="700" fill="#0f172a">Ações Rápidas</text>
+    <text x="24" y="122" font-size="10" fill="#1e293b">Amoxicilina 500mg</text>
+    <text x="150" y="122" font-size="10" fill="#475569">LOT-2026-A1</text>
+    <text x="235" y="122" font-size="10" font-weight="700" fill="#0f766e">140 / 40</text>
+    <text x="295" y="122" font-size="9.5" fill="#0f766e">[+10] [-5] [Excluir]</text>
+    <line x1="20" y1="136" x2="394" y2="136" stroke="#e2e8f0"/>
+    <text x="24" y="156" font-size="10" fill="#1e293b">Losartana 50mg</text>
+    <text x="150" y="156" font-size="10" fill="#475569">LOT-2026-C9</text>
+    <text x="235" y="156" font-size="10" font-weight="700" fill="#dc2626">24 / 50</text>
+    <text x="295" y="156" font-size="9.5" fill="#dc2626">Estoque Crítico</text>
+    <line x1="20" y1="170" x2="394" y2="170" stroke="#e2e8f0"/>
+    <text x="24" y="190" font-size="10" fill="#1e293b">Insulina NPH</text>
+    <text x="150" y="190" font-size="10" fill="#475569">LOT-2026-R2</text>
+    <text x="235" y="190" font-size="10" font-weight="700" fill="#dc2626">12 / 20</text>
+    <text x="295" y="190" font-size="9.5" fill="#b45309">Venc. Próximo</text>
+  </g>
+
+  <!-- 4. Movimentações -->
+  <g transform="translate(30, 365)">
+    <rect width="415" height="255" rx="8" fill="#f8fafc" stroke="#0e7490" stroke-width="2"/>
+    <rect width="415" height="28" rx="8" fill="#0e7490"/>
+    <text x="14" y="19" fill="#ffffff" font-size="12.5" font-weight="700">4. Movimentações &amp; Auditoria</text>
+    <rect x="14" y="42" width="387" height="72" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="62" font-size="10.5" font-weight="700" fill="#0f172a">Registrar Movimentação</text>
+    <text x="24" y="82" font-size="10" fill="#475569">[ Medicamento ] [ ENTRADA / SAIDA / AJUSTE / DESCARTE ] [ Qtd ]</text>
+    <text x="24" y="100" font-size="10" fill="#0e7490">Regra: bloqueia saída acima do saldo disponível</text>
+
+    <rect x="14" y="124" width="387" height="116" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="144" font-size="10.5" font-weight="700" fill="#0f172a">Trilha de Auditoria Imutável</text>
+    <text x="24" y="168" font-size="10" fill="#1e293b">• ENTRADA | Amoxicilina | 0 → 150 | Ana Paula Souza</text>
+    <text x="24" y="190" font-size="10" fill="#1e293b">• SAIDA   | Amoxicilina | 150 → 140 | Receita REC-2026-001</text>
+    <text x="24" y="212" font-size="10" fill="#1e293b">• SAIDA   | Losartana   | 60 → 24  | Ala Cardiologia</text>
+  </g>
+
+  <!-- 5. Receitas -->
+  <g transform="translate(472, 365)">
+    <rect width="415" height="255" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
+    <rect width="415" height="28" rx="8" fill="#1d4ed8"/>
+    <text x="14" y="19" fill="#ffffff" font-size="12.5" font-weight="700">5. Receitas Médicas (Prescrição &amp; Dispensação)</text>
+    <rect x="14" y="42" width="387" height="72" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="62" font-size="10.5" font-weight="700" fill="#1d4ed8">Emissão pelo Médico</text>
+    <text x="24" y="82" font-size="10" fill="#475569">[ Paciente ] [ Medicamento ] [ Qtd Prescrita ] [ Posologia ]</text>
+    <text x="24" y="100" font-size="10" fill="#1d4ed8">[ Emitir Receita Médica ] → Gera código REC-2026-XXX</text>
+
+    <rect x="14" y="124" width="387" height="116" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="144" font-size="10.5" font-weight="700" fill="#0f172a">Dispensação na Farmácia</text>
+    <rect x="24" y="156" width="365" height="34" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="34" y="177" font-size="10" fill="#92400e">REC-2026-001 • Amoxicilina (21) • PENDENTE  [Dispensar &amp; Baixar]</text>
+    <rect x="24" y="196" width="365" height="32" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="34" y="216" font-size="10" fill="#166534">REC-2026-002 • Omeprazol (30) • DISPENSADA (Baixa efetuada)</text>
+  </g>
+
+  <!-- 6. Alarmes -->
+  <g transform="translate(914, 365)">
+    <rect width="415" height="255" rx="8" fill="#f8fafc" stroke="#b45309" stroke-width="2"/>
+    <rect width="415" height="28" rx="8" fill="#b45309"/>
+    <text x="14" y="19" fill="#ffffff" font-size="12.5" font-weight="700">6. Alarmes de Horários de Doses (Paciente)</text>
+    <rect x="14" y="42" width="387" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="62" font-size="10.5" font-weight="700" fill="#b45309">Criar Novo Lembrete</text>
+    <text x="24" y="84" font-size="10" fill="#475569">[ Medicamento ] [ Horário HH:MM ] [ Instrução de Dosagem ] [ + Criar ]</text>
+
+    <rect x="14" y="114" width="387" height="126" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="134" font-size="10.5" font-weight="700" fill="#0f172a">Cronograma Diário do Paciente</text>
+    <rect x="24" y="144" width="365" height="26" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="34" y="161" font-size="10" fill="#166534">07:00 • Omeprazol 20mg • [✓ Tomada Hoje]</text>
+    <rect x="24" y="176" width="365" height="26" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="34" y="193" font-size="10" fill="#92400e">14:00 • Amoxicilina 500mg • [Confirmar Dose]</text>
+    <rect x="24" y="208" width="365" height="26" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="34" y="225" font-size="10" fill="#92400e">20:00 • Losartana 50mg • [Confirmar Dose]</text>
+  </g>
+</svg>
+
